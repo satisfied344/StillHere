@@ -273,9 +273,16 @@
         deleteBtn.addEventListener('click', function () {
           if (optionsDropdown) optionsDropdown.classList.remove('is-open');
           showConfirm(function () {
+            var _bodyEl = document.getElementById('post-body');
+            var _purgeUrls = window.SH_MEDIA
+              ? SH_MEDIA.extractR2Urls(_bodyEl ? _bodyEl.innerHTML : '', [])
+              : [];
             db.from('posts').delete().eq('id', postId).then(function (res) {
               if (res.error) { showToast('Error: ' + res.error.message); return; }
-              window.location.href = 'main';
+              var go = function () { window.location.href = 'main'; };
+              /* Purge the post's R2 media first (then leave the page). */
+              if (window.SH_MEDIA && _purgeUrls.length) SH_MEDIA.purgeR2(_purgeUrls, db).then(go, go);
+              else go();
             });
           });
         });
@@ -1201,6 +1208,8 @@
     closeAllCommentMenus();
 
     showConfirm(function () {
+      var _cwrap = btn.closest('[data-comment-id], .comment-item, .comment, .inline-comment, li, article');
+      var _cPurge = window.SH_MEDIA ? SH_MEDIA.extractR2Urls(_cwrap ? _cwrap.innerHTML : '', []) : [];
       db.from('comments').delete().eq('id', cid).then(function (res) {
         if (res.error) {
           console.error('Comment delete error:', res.error);
@@ -1208,6 +1217,8 @@
           return;
         }
         db.rpc('decrement_comment', { post_id: postId });
+        /* Free the comment's media from R2 (server skips anything still in use). */
+        if (window.SH_MEDIA && _cPurge.length) SH_MEDIA.purgeR2(_cPurge, db);
         loadComments();
       });
     });

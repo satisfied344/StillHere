@@ -364,12 +364,52 @@
     }, true);
   }
 
+  /* ── R2 orphan cleanup ────────────────────────────────────
+     When a post/comment is deleted or an avatar replaced, the
+     uploaded file otherwise lingers in R2 forever (still public
+     by URL). These helpers ask the `r2-cleanup` Edge Function to
+     remove specific URLs. The function only deletes URLs that are
+     no longer referenced by ANY live content, so this can never
+     remove media that's still in use. */
+
+  /* Collect every candidate media URL from a piece of content:
+     the `media_urls` array plus any http(s) src/href inside the
+     HTML body. Non-R2 URLs are harmless — the server ignores any
+     URL that isn't on the R2 public base. */
+  function extractR2Urls(contentHtml, mediaUrls) {
+    var out = {};
+    (mediaUrls || []).forEach(function (u) { if (u) out[String(u)] = 1; });
+    var s = String(contentHtml || '');
+    var re = /(?:src|href)\s*=\s*["']([^"']+)["']/gi;
+    var m;
+    while ((m = re.exec(s)) !== null) {
+      if (/^https?:\/\//i.test(m[1])) out[m[1]] = 1;
+    }
+    return Object.keys(out);
+  }
+
+  /* Fire-and-forget: ask the server to delete now-orphaned URLs.
+     Never throws and never blocks the UI — if it fails, the GC
+     sweep will catch the orphan later. `db` must be the shared,
+     authenticated supabase client (carries the user's JWT). */
+  function purgeR2(urls, db) {
+    try {
+      db = db || window.__shSharedSupabase || window._sbClient;
+      if (!db || !db.functions || !urls || !urls.length) return Promise.resolve();
+      return db.functions
+        .invoke('r2-cleanup', { body: { action: 'delete', urls: urls.slice(0, 24) } })
+        .then(function () {}, function () {});
+    } catch (_) { return Promise.resolve(); }
+  }
+
   window.SH_MEDIA = {
     compressImage: compressImage,
     checkVideo:    checkVideo,
     uploadToR2:    uploadToR2,
     uploadInlineDataImages: uploadInlineDataImages,
     wireQuillImageUpload:   wireQuillImageUpload,
+    extractR2Urls: extractR2Urls,
+    purgeR2:       purgeR2,
     LIMITS: {
       MAX_IMAGE_BYTES: MAX_IMAGE_BYTES,
       MAX_VIDEO_BYTES: MAX_VIDEO_BYTES,

@@ -1640,6 +1640,7 @@ document.addEventListener('click', async function (e) {
     closeAllPostMenus();
 
     showMainConfirm(function () {
+      var _delPost = (allPosts || []).filter(function (p) { return p.id === postId; })[0];
       db.from('posts').delete().eq('id', postId).then(function (result) {
         if (result.error) {
           var toast = document.getElementById('mainToast');
@@ -1653,6 +1654,10 @@ document.addEventListener('click', async function (e) {
         allPosts = allPosts.filter(function (p) { return p.id !== postId; });
         var card = delBtn.closest('.post-card');
         if (card) card.remove();
+        /* Free the post's media from R2 (server skips anything still in use). */
+        if (window.SH_MEDIA && _delPost) {
+          SH_MEDIA.purgeR2(SH_MEDIA.extractR2Urls(_delPost.content, _delPost.media_urls), db);
+        }
       });
     });
   });
