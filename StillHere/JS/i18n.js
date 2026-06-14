@@ -345,11 +345,11 @@
                              ru: 'эта страница рассказывает, как StillHere тихо развивается, маленькие решения, аккуратные правки, <em>фиксы</em>, пришедшие из ваших отзывов, и что мы делаем дальше.' },
 
     'up.stat.version':     { en: 'version',          ru: 'версия' },
-    'up.stat.codename':    { en: 'paper',            ru: 'paper' },
+    'up.stat.codename':    { en: 'first light',      ru: 'первый свет' },
     'up.stat.updated':     { en: 'last updated',     ru: 'обновлено' },
-    'up.stat.updated.value':{ en: 'june 2, 2026',    ru: '2 июня 2026' },
+    'up.stat.updated.value':{ en: 'june 15, 2026',   ru: '15 июня 2026' },
     'up.stat.commits':     { en: 'commits',          ru: 'изменений' },
-    'up.stat.commits.value':{ en: '42 on main',      ru: '42 в main' },
+    'up.stat.commits.value':{ en: '112 on main',     ru: '112 в main' },
 
     'up.timeline.title':   { en: 'timeline',         ru: 'хронология' },
     'up.timeline.hint':    { en: 'newest first',     ru: 'сначала новые' },
@@ -364,6 +364,20 @@
     'up.tag.perf':         { en: 'performance',      ru: 'производительность' },
 
     /* Entry: June 2, 2026 - account-synced AI chat, crisis search, mobile polish */
+    'up.e0615.date':       { en: 'june 15, 2026',    ru: '15 июня 2026' },
+    'up.e0615.title':      { en: 'we made it to 1.0. this is first light.',
+                             ru: 'мы дошли до 1.0. это первый свет.' },
+    'up.e0615.lede':       { en: 'the big one. after months of quiet building, StillHere steps out of beta into <em>1.0</em>. the companion became a real friend, the whole place got safer and more private under the hood, and there\'s finally room here for the good days too, not just the hard ones.',
+                             ru: 'та самая, большая. после месяцев тихой работы StillHere выходит из беты в <em>1.0</em>. компаньон стал настоящим другом, всё вокруг стало безопаснее и приватнее под капотом, и здесь наконец появилось место для хороших дней, а не только тяжёлых.' },
+    'up.e0615.li1':        { en: '<strong>the AI companion grew up</strong>, a full rewrite into someone who actually reacts, takes your side, praises the specific thing, and now always answers in <em>your</em> language. crisis moments are handled gently, and a "no advice" mode is there when you just want to be heard',
+                             ru: '<strong>ИИ-компаньон повзрослел</strong>, полностью переписан в того, кто правда реагирует, встаёт на твою сторону, хвалит за конкретное и теперь всегда отвечает на <em>твоём</em> языке. кризисные моменты проходят бережно, а режим «без советов» включается, когда просто хочется быть услышанным' },
+    'up.e0615.li2':        { en: '<strong>safer and more private underneath</strong>, images in posts and comments are moderated wherever they\'re pasted, content review got stricter on anything aimed at others, and we closed a set of security gaps around who can delete or edit what',
+                             ru: '<strong>безопаснее и приватнее внутри</strong>, картинки в постах и комментах модерируются везде, где их вставляют, проверка контента стала строже ко всему, что направлено на других, и мы закрыли ряд дыр в безопасности вокруг того, кто что может удалять или редактировать' },
+    'up.e0615.li3':        { en: '<strong>your photos really leave when you delete them</strong>, deleting a post or comment now removes its media from storage too, instead of leaving it floating forever',
+                             ru: '<strong>твои фото реально уходят при удалении</strong>, удаление поста или коммента теперь убирает и его медиа из хранилища, а не оставляет висеть навсегда' },
+    'up.e0615.li4':        { en: '<strong>room for the good days</strong>, new feelings to tag, <em>joy, love, relief, hope, pride, envy</em>, and copy across the site that welcomes wins and first kisses, not just the heavy stuff',
+                             ru: '<strong>место для хороших дней</strong>, новые чувства для тегов, <em>радость, любовь, облегчение, надежда, гордость, зависть</em>, и тексты по всему сайту, которые рады победам и первым поцелуям, а не только тяжёлому' },
+
     'up.e0602.date':       { en: 'june 2, 2026',     ru: '2 июня 2026' },
     'up.e0602.title':      { en: 'your AI chats now follow your account',
                              ru: 'твои чаты с ИИ теперь привязаны к аккаунту' },
@@ -1714,6 +1728,7 @@
             '<li>if you reuse the same handle elsewhere on the internet, someone could connect them. we can\'t prevent that.</li>' +
             '<li>if you screenshot your own post and share it, the screenshot exists outside this site. we have no control over it.</li>' +
             '<li>posting "anonymously" (without an account) is still tied to your request IP and a random browser identifier so that blocks can be enforced. those values stay inside our database and are not used to identify <em>who</em> you are, only to recognise the same device/connection across submissions.</li>' +
+            '<li>now and then, the anonymous stories shared here might be read together or quoted in aggregate, for things like research or academic work. there\'s never a name attached, so it stays just words, not you.</li>' +
           '</ul>' +
           '<div class="doc-note"><strong>tip</strong> if you really want maximum anonymity, use a fresh handle here that you don\'t use anywhere else, and post from a network you\'re comfortable with.</div>',
       ru: '<p>твой ник, единственное, что публично; он не обязан быть связан с твоей реальной личностью. если выберешь нейтральное, на сайте ты <em>фактически анонимен</em>.</p>' +
@@ -1724,6 +1739,7 @@
             '<li>если используешь один и тот же ник где-то ещё в интернете, кто-то может связать. мы не можем это предотвратить.</li>' +
             '<li>если делаешь скриншот собственного поста и где-то его публикуешь, скриншот живёт вне сайта, мы за него не отвечаем.</li>' +
             '<li>публикация «анонимно» (без аккаунта) всё равно привязана к IP запроса и случайному идентификатору браузера, чтобы баны работали. эти значения живут внутри нашей БД и не используются чтобы понять <em>кто</em> ты, только чтобы распознать то же устройство/соединение между публикациями.</li>' +
+            '<li>иногда анонимные истории отсюда могут читаться вместе или цитироваться обобщённо, например для исследований или научной работы. имени никогда не прикреплено, так что это остаётся просто словами, а не тобой.</li>' +
           '</ul>' +
           '<div class="doc-note"><strong>совет</strong> если хочешь максимальной анонимности, заведи здесь свежий ник, который нигде больше не использовал, и публикуй из сети, в которой тебе спокойно.</div>'
     },

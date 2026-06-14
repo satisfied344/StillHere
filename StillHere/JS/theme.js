@@ -1,7 +1,9 @@
-/* theme.js - minimal native theme handling.
-   Priority:
-     1. localStorage.sh_theme - explicit user choice via the FAB / preferences.
-     2. matchMedia('(prefers-color-scheme: dark)') - OS / browser preference.
+/* theme.js - locked two-theme handling.
+   The site look is decided ONLY by localStorage.sh_theme (the user's
+   explicit choice via the FAB / preferences). The OS / browser "dark
+   mode" preference is intentionally ignored, and extensions are locked
+   out (darkreader-lock + color-scheme meta), so nothing external can
+   repaint the site. Default = dark.
    The inline <head> bootstrap applies the initial theme synchronously. */
 (function () {
   var html = document.documentElement;
@@ -22,12 +24,13 @@
       var saved = localStorage.getItem('sh_theme');
       if (saved === 'total-dark') saved = 'dark';
       return saved ||
-        (html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        (html.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
     },
     set: function (theme) {
       if (theme !== 'dark' && theme !== 'light') theme = 'dark';
       localStorage.setItem('sh_theme', theme);
       html.setAttribute('data-theme', theme);
+      html.style.colorScheme = theme;
     },
     toggle: function () {
       var next = this.get() === 'dark' ? 'light' : 'dark';
@@ -36,17 +39,14 @@
     }
   };
 
-  /* Live-react to OS / browser theme toggles - only if no explicit choice. */
-  if (window.matchMedia) {
-    try {
-      var mq = matchMedia('(prefers-color-scheme: dark)');
-      var onChange = function (e) {
-        if (!localStorage.getItem('sh_theme')) {
-          html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-        }
-      };
-      if (mq.addEventListener) mq.addEventListener('change', onChange);
-      else if (mq.addListener)  mq.addListener(onChange);
-    } catch (_) {}
-  }
+  /* Enforce the locked theme: explicit choice only, default light.
+     We deliberately do NOT listen to prefers-color-scheme, so the OS
+     dark/light setting can never change the site's appearance. */
+  (function enforce() {
+    var saved = localStorage.getItem('sh_theme');
+    if (saved === 'total-dark') saved = 'dark';
+    var theme = saved === 'light' ? 'light' : 'dark';
+    html.setAttribute('data-theme', theme);
+    html.style.colorScheme = theme;
+  })();
 })();

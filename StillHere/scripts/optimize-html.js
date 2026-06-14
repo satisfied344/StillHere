@@ -1,4 +1,4 @@
-/* Bulk HTML head optimization across the site.
+﻿/* Bulk HTML head optimization across the site.
    - Adds `defer` to known blocking external scripts.
    - Adds <meta viewport> + preconnect hints if missing.
    - Wraps inline scripts that depend on deferred deps (SH_SESSION, SH_THEME,
@@ -55,29 +55,38 @@ function ensureViewport(html) {
     `$1\n    <meta name="viewport" content="width=device-width, initial-scale=1">`);
 }
 
-/* color-scheme meta tells the browser the site supports both palettes
-   (affects scrollbars and native form-control rendering). Standards-
-   based - no extension-specific tags. */
+/* Ensure the head locks the site to its own two themes:
+   - color-scheme meta (scrollbars / native form-control rendering)
+   - explicit extension locks so add-ons (Dark Reader, Night Eye) cannot
+     repaint the site. We ADD these if missing and never strip them. */
 function ensureColorScheme(html) {
-  // Drop any stale extension-lock metas from earlier iterations.
-  html = html.replace(/\s*<meta\s+name=["'](?:darkreader-lock|nighteye|midnight-lizard-status)["'][^>]*>\s*\n?/gi, '\n    ');
-  if (/<meta[^>]+name=["']color-scheme["']/i.test(html)) return html;
-  return html.replace(/(<meta\s+charset=["'][^"']+["']\s*\/?>)/i,
-    `$1\n    <meta name="color-scheme" content="light dark">`);
+  const metas = [
+    ['color-scheme',   '<meta name="color-scheme" content="light dark">'],
+    ['darkreader-lock','<meta name="darkreader-lock">'],
+    ['nighteye',       '<meta name="nighteye" content="disabled">'],
+  ];
+  let out = html;
+  for (const [name, tag] of metas) {
+    const has = new RegExp('<meta[^>]+name=["\']' + name + '["\']', 'i');
+    if (!has.test(out)) {
+      out = out.replace(/(<meta\s+charset=["'][^"']+["']\s*\/?>)/i, `$1\n    ${tag}`);
+    }
+  }
+  return out;
 }
 
-/* Upgrade the theme-bootstrap inline script to also honour the OS
-   prefers-color-scheme when the user has no saved preference. This is
-   how a Dark Reader / system-dark user lands on the site's own dark
-   theme automatically. */
+/* Normalize the theme-bootstrap inline script to the LOCKED two-theme
+   behaviour: the look is decided ONLY by the user's explicit choice
+   (localStorage.sh_theme via the FAB / preferences). The OS / browser
+   "dark mode" preference is deliberately ignored, so system settings
+   and extensions can never repaint the site. Default = dark. */
 function upgradeThemeBootstrap(html) {
   /* Inline <head> bootstrap. Runs synchronously, BEFORE any other
-     resource. Two responsibilities:
-       1. Apply localStorage.sh_theme (explicit user choice via FAB).
-       2. Otherwise honour matchMedia('(prefers-color-scheme: dark)')
-          - i.e. the user's OS / browser-level color preference.
+     resource. One responsibility: apply localStorage.sh_theme (the
+     explicit user choice), defaulting to "dark" when unset. No
+     prefers-color-scheme, no OS detection.
      Idempotent: matches any prior inline bootstrap shape and overwrites. */
-  const NEW = `<script>(function(){var t=localStorage.getItem("sh_theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);})();</script>`;
+  const NEW = `<script>(function(){var t=localStorage.getItem("sh_theme");if(t==="total-dark")t="dark";var th=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",th);d.style.colorScheme=th;})();</script>`;
   const RE = /<script>\s*\(function\(\)[\s\S]*?localStorage\.getItem\(["']sh_theme["']\)[\s\S]*?<\/script>/;
   return RE.test(html) ? html.replace(RE, NEW) : html;
 }

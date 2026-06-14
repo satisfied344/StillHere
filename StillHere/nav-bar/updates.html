@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>(function(){var t=localStorage.getItem("sh_theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="total-dark")t="dark";if(t)document.documentElement.setAttribute("data-theme",t);})();</script>
+  <script>(function(){var t=localStorage.getItem("sh_theme");if(t==="total-dark")t="dark";var th=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",th);d.style.colorScheme=th;})();</script>
   <meta charset="UTF-8">
     <meta name="color-scheme" content="light dark">
     <meta name="darkreader-lock">
@@ -92,7 +92,7 @@
   <script src="../JS/i18n.uk.js?v=16" defer></script>
   <script src="../JS/i18n.js?v=15" defer></script>
   <script src="../JS/session.js?v=2" defer></script>
-  <script src="../JS/theme.js?v=3" defer></script>
+  <script src="../JS/theme.js?v=4" defer></script>
   <script src="../JS/notifications.js?v=16" defer></script>
 
   <style>
@@ -623,7 +623,7 @@
       <div class="up-hero-stats" role="status" aria-label="Project status" data-i18n-attr-aria-label="aria.projstatus">
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.version">version</span>
-          <span class="up-stat-value"><em>v0.7.0</em> &middot; <span style="color:var(--ink-light);font-weight:400" data-i18n="up.stat.codename">paper</span></span>
+          <span class="up-stat-value"><em>v1.0.0</em> &middot; <span style="color:var(--ink-light);font-weight:400" data-i18n="up.stat.codename">first light</span></span>
         </div>
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.updated">last updated</span>
@@ -645,6 +645,28 @@
       </div>
 
       <div class="up-timeline">
+
+        <!-- June 15, 2026 - 1.0.0 launch: first light -->
+        <article class="up-entry">
+          <div class="up-entry-card sh-reveal">
+            <div class="up-entry-meta">
+              <span class="up-entry-date" data-i18n="up.e0615.date">june 15, 2026</span>
+              <span class="up-tag up-tag--new" data-i18n="up.tag.new">new</span>
+              <span class="up-tag up-tag--design" data-i18n="up.tag.design">design</span>
+              <span class="up-tag up-tag--fix" data-i18n="up.tag.fix">fix</span>
+            </div>
+            <h3 class="up-entry-title" data-i18n="up.e0615.title">we made it to 1.0. this is first light.</h3>
+            <p class="up-entry-lede" data-i18n="up.e0615.lede">
+              the big one. after months of quiet building, StillHere steps out of beta into <em>1.0</em>. the companion became a real friend, the whole place got safer and more private under the hood, and there's finally room here for the good days too, not just the hard ones.
+            </p>
+            <ul class="up-entry-list">
+              <li data-i18n="up.e0615.li1"><strong>the AI companion grew up</strong>, a full rewrite into someone who actually reacts, takes your side, praises the specific thing, and now always answers in <em>your</em> language. crisis moments are handled gently, and a "no advice" mode is there when you just want to be heard</li>
+              <li data-i18n="up.e0615.li2"><strong>safer and more private underneath</strong>, images in posts and comments are moderated wherever they're pasted, content review got stricter on anything aimed at others, and we closed a set of security gaps around who can delete or edit what</li>
+              <li data-i18n="up.e0615.li3"><strong>your photos really leave when you delete them</strong>, deleting a post or comment now removes its media from storage too, instead of leaving it floating forever</li>
+              <li data-i18n="up.e0615.li4"><strong>room for the good days</strong>, new feelings to tag, <em>joy, love, relief, hope, pride, envy</em>, and copy across the site that welcomes wins and first kisses, not just the heavy stuff</li>
+            </ul>
+          </div>
+        </article>
 
         <!-- June 2026 - account-synced AI chat, crisis search, mobile polish -->
         <article class="up-entry">
