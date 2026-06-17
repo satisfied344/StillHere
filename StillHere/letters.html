@@ -80,8 +80,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="JS/supabase-config.js" defer></script>
   <script src="JS/mobile-nav.js?v=20260607f" defer></script>
-  <script src="JS/i18n.uk.js?v=18" defer></script>
-  <script src="JS/i18n.js?v=17" defer></script>
+  <script src="JS/i18n.uk.js?v=20" defer></script>
+  <script src="JS/i18n.js?v=19" defer></script>
   <script src="JS/session.js?v=2" defer></script>
   <script src="JS/notifications.js?v=16" defer></script>
   <script src="JS/theme.js?v=4" defer></script>
@@ -516,24 +516,26 @@
     .c-rose       { --letter-bg: #e0a8b0; }
     .c-peach      { --letter-bg: #f4cea8; }
 
-    /* Dark mode, keep the colours readable. Pre-multiplied
-       so each tile reads as a tinted card, not a neon block. */
+    /* Dark mode: keep the cards BRIGHT so they match the colour swatches
+       in the composer exactly (they read as real coloured paper notes on
+       the dark wall, not muddy tinted blocks). Bright pastel background +
+       a warm dark ink for contrast — same colours as the swatches above. */
     /* Dark-mode card shadow lives on the inner `.letter-card`
        (the outer `.letter` is a transparent wrapper now). The
        primary rule is already defined above next to .letter-card
       , this comment is just a reminder not to add a shadow here. */
-    html[data-theme="dark"] .c-dust       { --letter-bg: #5a3a3c; --letter-ink: #f4d6d6; }
-    html[data-theme="dark"] .c-sage       { --letter-bg: #3e4d3a; --letter-ink: #d6e4c8; }
-    html[data-theme="dark"] .c-lavender   { --letter-bg: #4a3e58; --letter-ink: #e0d6ee; }
-    html[data-theme="dark"] .c-mustard    { --letter-bg: #5c4e1e; --letter-ink: #f0e09e; }
-    html[data-theme="dark"] .c-coral      { --letter-bg: #5c3a2e; --letter-ink: #f4cab2; }
-    html[data-theme="dark"] .c-ocean      { --letter-bg: #2f4456; --letter-ink: #c4d8ec; }
-    html[data-theme="dark"] .c-terracotta { --letter-bg: #523028; --letter-ink: #e8b8a4; }
-    html[data-theme="dark"] .c-slate      { --letter-bg: #3a4048; --letter-ink: #c8d0d8; }
-    html[data-theme="dark"] .c-butter     { --letter-bg: #5a4a1e; --letter-ink: #f0e0a0; }
-    html[data-theme="dark"] .c-mint       { --letter-bg: #314a3e; --letter-ink: #c8e4d4; }
-    html[data-theme="dark"] .c-rose       { --letter-bg: #523038; --letter-ink: #f0c0c8; }
-    html[data-theme="dark"] .c-peach      { --letter-bg: #5a3e2a; --letter-ink: #f4d2b0; }
+    html[data-theme="dark"] .c-dust       { --letter-bg: #f1c8c8; --letter-ink: #3a2326; }
+    html[data-theme="dark"] .c-sage       { --letter-bg: #c5d4b8; --letter-ink: #2a3322; }
+    html[data-theme="dark"] .c-lavender   { --letter-bg: #d8c8e0; --letter-ink: #322a3c; }
+    html[data-theme="dark"] .c-mustard    { --letter-bg: #e8d680; --letter-ink: #3a3112; }
+    html[data-theme="dark"] .c-coral      { --letter-bg: #f0b098; --letter-ink: #3c2418; }
+    html[data-theme="dark"] .c-ocean      { --letter-bg: #a8c4d8; --letter-ink: #1e2e3a; }
+    html[data-theme="dark"] .c-terracotta { --letter-bg: #d29888; --letter-ink: #341d16; }
+    html[data-theme="dark"] .c-slate      { --letter-bg: #b0b8c0; --letter-ink: #24292f; }
+    html[data-theme="dark"] .c-butter     { --letter-bg: #f0d896; --letter-ink: #3a3014; }
+    html[data-theme="dark"] .c-mint       { --letter-bg: #b8d8c8; --letter-ink: #1f3329; }
+    html[data-theme="dark"] .c-rose       { --letter-bg: #e0a8b0; --letter-ink: #3a1f25; }
+    html[data-theme="dark"] .c-peach      { --letter-bg: #f4cea8; --letter-ink: #3c2a16; }
 
     /* (the older transparent override `background: rgba(255, 240, 220, 0.10)`
        was removed, it was nuking the textured tape in dark mode.

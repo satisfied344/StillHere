@@ -99,8 +99,11 @@
     var sb = window._sbClient;
 
     /* Resolve who's viewing first, so likes load from the right identity
-       key before any story card is rendered. Never block on a failure. */
-    sb.auth.getUser().catch(function () { return { data: { user: null } }; })
+       key before any story card is rendered. Uses the local session
+       (deterministic, JWT-consistent) so the like key is stable. */
+    sb.auth.getSession()
+      .then(function (s) { return { data: { user: (s && s.data && s.data.session) ? s.data.session.user : null } }; })
+      .catch(function () { return { data: { user: null } }; })
       .then(function (res) {
         _currentUserId = (res && res.data && res.data.user) ? res.data.user.id : null;
         _uLoadLiked();

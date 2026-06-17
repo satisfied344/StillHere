@@ -1305,7 +1305,11 @@ document.addEventListener('click', async function (e) {
     // Run auth-user lookup and posts fetch in parallel so a slow/failing
     // auth call never blocks the feed from loading.
     Promise.all([
-      db.auth.getUser().catch(function () { return { data: { user: null } }; }),
+      // Local session (deterministic, JWT-consistent) instead of getUser()
+      // so the per-account like key can't flip between save and reload.
+      db.auth.getSession()
+        .then(function (s) { return { data: { user: (s && s.data && s.data.session) ? s.data.session.user : null } }; })
+        .catch(function () { return { data: { user: null } }; }),
       db.from('posts')
         .select('*, comments(count), profiles(username, display_name, avatar_url)')
         .order('created_at', { ascending: false }),

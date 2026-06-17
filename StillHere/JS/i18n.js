@@ -345,11 +345,11 @@
                              ru: 'эта страница рассказывает, как StillHere тихо развивается, маленькие решения, аккуратные правки, <em>фиксы</em>, пришедшие из ваших отзывов, и что мы делаем дальше.' },
 
     'up.stat.version':     { en: 'version',          ru: 'версия' },
-    'up.stat.codename':    { en: 'settling in',      ru: 'обживаемся' },
+    'up.stat.codename':    { en: 'stick around',     ru: 'остаёмся рядом' },
     'up.stat.updated':     { en: 'last updated',     ru: 'обновлено' },
     'up.stat.updated.value':{ en: 'june 17, 2026',   ru: '17 июня 2026' },
     'up.stat.commits':     { en: 'commits',          ru: 'изменений' },
-    'up.stat.commits.value':{ en: '115 on main',     ru: '115 в main' },
+    'up.stat.commits.value':{ en: '121 on main',     ru: '121 в main' },
 
     'up.timeline.title':   { en: 'timeline',         ru: 'хронология' },
     'up.timeline.hint':    { en: 'newest first',     ru: 'сначала новые' },
@@ -362,6 +362,21 @@
     'up.tag.security':     { en: 'security',         ru: 'безопасность' },
     'up.tag.ai':           { en: 'ai support',       ru: 'AI-спутник' },
     'up.tag.perf':         { en: 'performance',      ru: 'производительность' },
+
+    /* Entry: June 17, 2026 - 1.0.2: stickers + sign-in stability */
+    'up.e0617b.date':      { en: 'june 17, 2026',    ru: '17 июня 2026' },
+    'up.e0617b.title':     { en: 'stickers are here, and your sign-in is steadier',
+                             ru: 'появились стикеры, и вход стал стабильнее' },
+    'up.e0617b.lede':      { en: 'a little more <em>you</em> in every message. you can drop a sticker now, the wall of notes got its colour back, and a quiet sign-in glitch that caused random errors is fixed.',
+                             ru: 'чуть больше <em>тебя</em> в каждом сообщении. теперь можно вставить стикер, стена записок вернула себе цвет, а тихий баг со входом, из-за которого вылезали случайные ошибки, починен.' },
+    'up.e0617b.li1':       { en: '<strong>stickers in posts, comments and replies</strong>, pick one from the tray instead of pasting a picture. they skip moderation because they\'re a trusted set, and you can send a sticker with no words at all',
+                             ru: '<strong>стикеры в постах, комментариях и ответах</strong>, выбери из набора вместо вставки картинки. они не проходят модерацию, потому что это доверенный набор, и стикер можно отправить вообще без слов' },
+    'up.e0617b.li2':       { en: '<strong>a sign-in glitch is fixed</strong>, the app sometimes lost track of your session and threw a "couldn\'t save" error or let a like slip; identity is now read in a way that stays in sync, so posting and likes just work',
+                             ru: '<strong>починен баг со входом</strong>, приложение иногда теряло твою сессию и выдавало ошибку «не удалось сохранить» или давало лайкнуть лишний раз; теперь личность считывается так, что остаётся в синхроне, и публикация с лайками просто работают' },
+    'up.e0617b.li3':       { en: '<strong>the letters wall got its colours back</strong>, the coloured notes were rendering muddy and dark, now they\'re bright and match the swatches you pick from',
+                             ru: '<strong>стена писем вернула цвета</strong>, цветные записки выглядели мутными и тёмными, теперь они яркие и совпадают с образцами, из которых ты выбираешь' },
+    'up.e0617b.li4':       { en: '<strong>small touches</strong>, the landing page shows real names instead of "anonymous" for everyone, and floating menus close politely when you scroll on a phone',
+                             ru: '<strong>мелочи</strong>, на главной показываются настоящие имена, а не «аноним» для всех, и плавающие меню аккуратно закрываются при прокрутке на телефоне' },
 
     /* Entry: June 17, 2026 - 1.0.1: comment & like polish */
     'up.e0617.date':       { en: 'june 17, 2026',    ru: '17 июня 2026' },
@@ -778,6 +793,8 @@
     'comment.edited':      { en: 'edited',                             ru: 'изменено' },
     'comment.edit.save':   { en: 'save',                               ru: 'сохранить' },
     'comment.edit.cancel': { en: 'cancel',                             ru: 'отмена' },
+    'sticker.btn':         { en: 'sticker',                            ru: 'стикер' },
+    'sticker.empty':       { en: 'No stickers yet.',                   ru: 'Стикеров пока нет.' },
     'post.compose.label':  { en: 'say something.',                     ru: 'скажи что-нибудь.' },
     'post.compose.note':   { en: 'Anonymous · no account needed',      ru: 'Анонимно · аккаунт не нужен' },
     'post.compose.reply':  { en: 'Reply',                              ru: 'Ответить' },

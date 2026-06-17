@@ -91,8 +91,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
     <script src="JS/supabase-config.js" defer></script>
   <script src="JS/site-pings.js?v=2" defer></script>
-    <script src="JS/i18n.uk.js?v=18" defer></script>
-  <script src="JS/i18n.js?v=17" defer></script>
+    <script src="JS/i18n.uk.js?v=20" defer></script>
+  <script src="JS/i18n.js?v=19" defer></script>
     <script src="JS/session.js?v=2" defer></script>
   <script src="JS/notifications.js?v=16" defer></script>
   <script src="JS/nav-menu.js?v=2" defer></script>
@@ -904,8 +904,12 @@
       function render(items){
         feedEl.innerHTML = items.map(function(p,i){
           var text = strip(p.content); if(text.length>150) text = text.slice(0,150).trim()+'…';
+          /* Show the author's name when the post has a known profile,
+             otherwise fall back to "anonymous" (the default for posts with
+             no account). Previously every preview was hardcoded "anonymous". */
+          var who = (p.profiles && (p.profiles.display_name || p.profiles.username)) || 'anonymous';
           return '<article class="live-card note-card" style="--tape:'+tapes[i%3]+'">'+
-            '<div class="live-card-head"><span class="live-card-who">anonymous</span>'+
+            '<div class="live-card-head"><span class="live-card-who">'+esc(who)+'</span>'+
             '<span class="live-card-time">'+esc(tAgo(p.created_at))+'</span></div>'+
             '<p class="live-card-text">'+esc(text)+'</p>'+
             '<div class="live-card-foot"><span class="live-here">♡ i’m here</span>'+
@@ -931,7 +935,7 @@
           try {
             if (!window.supabase || !window.SH_SUPABASE_URL) return;
             var sb = window._sbClient || (window._sbClient = window.supabase.createClient(window.SH_SUPABASE_URL, window.SH_SUPABASE_KEY));
-            sb.from('posts').select('content,created_at,support_count')
+            sb.from('posts').select('content,created_at,support_count,profiles(username,display_name)')
               .eq('moderation_state','active').order('created_at',{ascending:false}).limit(12)
               .then(function(res){
                 var rows=(res&&res.data)||[];

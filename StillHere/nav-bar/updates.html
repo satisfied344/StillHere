@@ -89,8 +89,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="../JS/supabase-config.js" defer></script>
   <script src="../JS/site-pings.js?v=2" defer></script>
-  <script src="../JS/i18n.uk.js?v=18" defer></script>
-  <script src="../JS/i18n.js?v=17" defer></script>
+  <script src="../JS/i18n.uk.js?v=20" defer></script>
+  <script src="../JS/i18n.js?v=19" defer></script>
   <script src="../JS/session.js?v=2" defer></script>
   <script src="../JS/theme.js?v=4" defer></script>
   <script src="../JS/notifications.js?v=16" defer></script>
@@ -623,7 +623,7 @@
       <div class="up-hero-stats" role="status" aria-label="Project status" data-i18n-attr-aria-label="aria.projstatus">
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.version">version</span>
-          <span class="up-stat-value"><em>v1.0.1</em> &middot; <span style="color:var(--ink-light);font-weight:400" data-i18n="up.stat.codename">settling in</span></span>
+          <span class="up-stat-value"><em>v1.0.2</em> &middot; <span style="color:var(--ink-light);font-weight:400" data-i18n="up.stat.codename">stick around</span></span>
         </div>
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.updated">last updated</span>
@@ -631,7 +631,7 @@
         </div>
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.commits">commits</span>
-          <span class="up-stat-value" style="color:var(--accent-3)"><span data-i18n="up.stat.commits.value">115 on main</span></span>
+          <span class="up-stat-value" style="color:var(--accent-3)"><span data-i18n="up.stat.commits.value">121 on main</span></span>
         </div>
       </div>
     </section>
@@ -645,6 +645,28 @@
       </div>
 
       <div class="up-timeline">
+
+        <!-- June 17, 2026 - 1.0.2: stickers + sign-in stability -->
+        <article class="up-entry">
+          <div class="up-entry-card sh-reveal">
+            <div class="up-entry-meta">
+              <span class="up-entry-date" data-i18n="up.e0617b.date">june 17, 2026</span>
+              <span class="up-tag up-tag--new" data-i18n="up.tag.new">new</span>
+              <span class="up-tag up-tag--fix" data-i18n="up.tag.fix">fix</span>
+              <span class="up-tag up-tag--design" data-i18n="up.tag.design">design</span>
+            </div>
+            <h3 class="up-entry-title" data-i18n="up.e0617b.title">stickers are here, and your sign-in is steadier</h3>
+            <p class="up-entry-lede" data-i18n="up.e0617b.lede">
+              a little more <em>you</em> in every message. you can drop a sticker now, the wall of notes got its colour back, and a quiet sign-in glitch that caused random errors is fixed.
+            </p>
+            <ul class="up-entry-list">
+              <li data-i18n="up.e0617b.li1"><strong>stickers in posts, comments and replies</strong>, pick one from the tray instead of pasting a picture. they skip moderation because they're a trusted set, and you can send a sticker with no words at all</li>
+              <li data-i18n="up.e0617b.li2"><strong>a sign-in glitch is fixed</strong>, the app sometimes lost track of your session and threw a "couldn't save" error or let a like slip; identity is now read in a way that stays in sync, so posting and likes just work</li>
+              <li data-i18n="up.e0617b.li3"><strong>the letters wall got its colours back</strong>, the coloured notes were rendering muddy and dark, now they're bright and match the swatches you pick from</li>
+              <li data-i18n="up.e0617b.li4"><strong>small touches</strong>, the landing page shows real names instead of "anonymous" for everyone, and floating menus close politely when you scroll on a phone</li>
+            </ul>
+          </div>
+        </article>
 
         <!-- June 17, 2026 - 1.0.1: comment & like polish -->
         <article class="up-entry">

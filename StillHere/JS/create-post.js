@@ -70,6 +70,16 @@
     }, function (url) { inlineImageUrls.push(url); });
   }
 
+  /* Sticker picker button in the compose toolbar. Stickers come from a
+     trusted set and are stored as /assets/stickers/ paths, so they are
+     naturally excluded from image moderation (editorImageUrls only collects
+     http / data:image sources). */
+  if (window.SH_STICKERS) {
+    SH_STICKERS.attach(quill, {
+      onInsert: function (url) { inlineImageUrls.push(url); }
+    });
+  }
+
   /* When a previous attempt was blocked/banned the publish button is left
      disabled. Editing the content clears the stale error and re-enables it so
      the user can try again — the server re-checks (and re-blocks if needed). */

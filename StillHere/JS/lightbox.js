@@ -117,6 +117,8 @@
     if (!inPost) return;
     // Skip avatars and icons - they're not the content.
     if (t.closest('.avatar-circle') || t.closest('.sh-icon')) return;
+    // Skip stickers - they're small decorative glyphs, not photos to zoom.
+    if ((t.getAttribute('src') || '').indexOf('/assets/stickers/') !== -1) return;
     e.preventDefault();
     open(t.currentSrc || t.src, t.alt);
   });

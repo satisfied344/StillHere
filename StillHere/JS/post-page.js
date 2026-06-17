@@ -313,10 +313,18 @@
     if (pass === undefined) pass = 0;
     var selectStr = FETCH_PASSES[pass] || '*';
 
-    // Only call getUser once; reuse cached result on retries
+    // Resolve identity from the LOCAL session (deterministic, and always
+    // consistent with the JWT the DB sees) rather than getUser() (a network
+    // call that can transiently fail and desync user_id from auth.uid(),
+    // which caused RLS insert errors and per-account likes flipping).
+    // Normalized to the getUser shape so downstream code is unchanged.
     var authProm = _authRes
       ? Promise.resolve(_authRes)
-      : db.auth.getUser().catch(function () { return { data: { user: null } }; });
+      : db.auth.getSession()
+          .then(function (s) {
+            return { data: { user: (s && s.data && s.data.session) ? s.data.session.user : null } };
+          })
+          .catch(function () { return { data: { user: null } }; });
 
     authProm.then(function (ar) {
       _authRes = ar;
@@ -631,7 +639,8 @@
         if (op.insert && typeof op.insert === 'object') {
           var src = op.insert.image;
           if (typeof src === 'string' &&
-              (src.indexOf('http') === 0 || src.indexOf('data:image') === 0) &&
+              (src.indexOf('http') === 0 || src.indexOf('data:image') === 0 ||
+               (window.SH_STICKERS && SH_STICKERS.isStickerUrl(src))) &&
               urls.indexOf(src) === -1) {
             urls.push(src);
           }
@@ -639,6 +648,14 @@
       });
     } catch (_) {}
     return urls;
+  }
+
+  /* Stickers come from our own trusted set, so they never need moderating.
+     Strip them before sending a list to SH_MOD.check (but they still count
+     toward "is there any content?" so a sticker-only comment can be sent). */
+  function imagesForMod(list) {
+    if (!window.SH_STICKERS) return list;
+    return list.filter(function (u) { return !SH_STICKERS.isStickerUrl(u); });
   }
 
   /* Main compose Quill */
@@ -681,6 +698,12 @@
     if (window.SH_MEDIA && SH_MEDIA.wireQuillImageUpload) {
       SH_MEDIA.wireQuillImageUpload(commentQuill, function () { return { db: db }; },
         function (url) { commentInlineImageUrls.push(url); });
+    }
+    /* Sticker picker button in the toolbar. */
+    if (window.SH_STICKERS) {
+      SH_STICKERS.attach(commentQuill, {
+        onInsert: function (url) { commentInlineImageUrls.push(url); }
+      });
     }
     /* Editing re-enables a button left disabled by a previous block/ban. */
     commentQuill.on('text-change', function (delta, oldDelta, source) {
@@ -1003,6 +1026,12 @@
       SH_MEDIA.wireQuillImageUpload(_replyQuill, function () { return { db: db }; },
         function (url) { replyInlineImageUrls.push(url); });
     }
+    /* Sticker picker button in the reply toolbar. */
+    if (window.SH_STICKERS) {
+      SH_STICKERS.attach(_replyQuill, {
+        onInsert: function (url) { replyInlineImageUrls.push(url); }
+      });
+    }
     /* Editing re-enables a reply button left disabled by a previous block/ban. */
     _replyQuill.on('text-change', function (delta, oldDelta, source) {
       if (source !== 'user') return;
@@ -1096,7 +1125,7 @@
         btn.textContent = 'Post reply';
         return null;
       }
-      return window.SH_MOD ? window.SH_MOD.check(plainText, 'reply', replyImages, _postAuthorId) : { allowed: true };
+      return window.SH_MOD ? window.SH_MOD.check(plainText, 'reply', imagesForMod(replyImages), _postAuthorId) : { allowed: true };
     }).then(function (mod) {
       if (mod === null) return; // crisis paused
 
@@ -1303,6 +1332,12 @@
       SH_MEDIA.wireQuillImageUpload(_editQuill, function () { return { db: db }; },
         function (url) { _editImgUrls.push(url); });
     }
+    /* Sticker picker button in the edit toolbar. */
+    if (window.SH_STICKERS) {
+      SH_STICKERS.attach(_editQuill, {
+        onInsert: function (url) { _editImgUrls.push(url); }
+      });
+    }
     _editQuill.on('text-change', function (d, o, src) {
       if (src !== 'user') return;
       var er = body.querySelector('.mod-error-wrap');
@@ -1330,7 +1365,7 @@
     var imgs     = collectQuillImages(_editQuill, _editImgUrls);
     var origUrls = window.SH_MEDIA ? SH_MEDIA.extractR2Urls(_editOrigHtml, []) : [];
 
-    (window.SH_MOD ? window.SH_MOD.check(plain, 'comment', imgs, _postAuthorId) : Promise.resolve({ allowed: true }))
+    (window.SH_MOD ? window.SH_MOD.check(plain, 'comment', imagesForMod(imgs), _postAuthorId) : Promise.resolve({ allowed: true }))
     .then(function (mod) {
       if (!mod || !mod.allowed) {
         saveBtn.disabled = false; saveBtn.textContent = t('comment.edit.save', 'save');
@@ -1573,7 +1608,7 @@
           submitBtn.innerHTML = REPLY_ICON;
           return null;
         }
-        return window.SH_MOD ? window.SH_MOD.check(plainText, 'comment', commentImages, _postAuthorId) : { allowed: true };
+        return window.SH_MOD ? window.SH_MOD.check(plainText, 'comment', imagesForMod(commentImages), _postAuthorId) : { allowed: true };
       }).then(function (mod) {
         if (mod === null) return; // crisis gate paused us
 
