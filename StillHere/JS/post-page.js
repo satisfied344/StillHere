@@ -125,6 +125,7 @@
   var _currentUserId = null;
   var _postAuthorId  = null;
   var _postAuthorProfile = null; // { display_name, username, avatar_url }
+  var _applyHeartState = null;   // set up once the heart button exists
 
   /* ── tag HTML ── */
 
@@ -345,6 +346,12 @@
       _currentUserId = (_authRes && _authRes.data && _authRes.data.user) ? _authRes.data.user.id : null;
       _postAuthorId  = postRes.data.user_id || null;
 
+      /* Now that we know who is viewing, reload likes for THIS identity
+         (per-account when signed in, browser-wide when anonymous) and
+         re-sync the heart so an anon like doesn't leak into an account. */
+      _loadLiked();
+      if (_applyHeartState) _applyHeartState();
+
       /* If the profiles join wasn't available (FK missing), fetch profile
          separately so we still get the author name and avatar. */
       if (postRes.data.profiles) {
@@ -410,12 +417,22 @@
      Liked + Saved posts - shared with main feed via localStorage
      ──────────────────────────────────────────────── */
 
-  var _likedPosts = (function () {
-    try { return new Set(JSON.parse(localStorage.getItem('sh_liked_posts') || '[]')); }
-    catch (e) { return new Set(); }
-  })();
+  /* Likes are scoped to identity: an anonymous viewer's likes live under the
+     browser-wide key, while a signed-in user gets their own per-account key.
+     So a like placed while anonymous does NOT follow you into an account that
+     never liked this post (and vice-versa). _currentUserId is filled in once
+     auth resolves; until then we use the anon set, then reload (see below). */
+  function _likedKey() {
+    return _currentUserId ? ('sh_liked_posts:' + _currentUserId) : 'sh_liked_posts';
+  }
+  var _likedPosts = new Set();
+  function _loadLiked() {
+    try { _likedPosts = new Set(JSON.parse(localStorage.getItem(_likedKey()) || '[]')); }
+    catch (e) { _likedPosts = new Set(); }
+  }
+  _loadLiked();
   function _saveLiked() {
-    try { localStorage.setItem('sh_liked_posts', JSON.stringify([..._likedPosts])); }
+    try { localStorage.setItem(_likedKey(), JSON.stringify([..._likedPosts])); }
     catch (e) {}
   }
 
@@ -441,12 +458,15 @@
       heartBtn.setAttribute('title', label);
     };
 
-    /* restore from localStorage */
-    if (_likedPosts.has(postId)) {
-      heartBtn.setAttribute('aria-pressed', 'true');
-      heartBtn.classList.add('is-active');
-    }
-    _setHeartLabel(_likedPosts.has(postId));
+    /* restore from localStorage (re-callable: auth resolving later swaps the
+       anon set for the per-account set, so the heart must re-sync). */
+    _applyHeartState = function () {
+      var liked = _likedPosts.has(postId);
+      heartBtn.setAttribute('aria-pressed', String(liked));
+      heartBtn.classList.toggle('is-active', liked);
+      _setHeartLabel(liked);
+    };
+    _applyHeartState();
     document.addEventListener('sh:langchange', function () {
       _setHeartLabel(heartBtn.getAttribute('aria-pressed') === 'true');
     });
@@ -708,6 +728,10 @@
     'a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72' +
     'L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg>';
 
+  var EDIT_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" class="icon" aria-hidden="true">' +
+    '<path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96A16,16,0,0,0,227.31,73.37ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.32,64l24-24L216,84.68Z"/></svg>';
+
   /* ── build one comment <li> ── */
 
   function escAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
@@ -727,13 +751,14 @@
     li.className = 'comment-item' + (isReply ? ' comment-item--reply' : '');
     li.id = 'comment-' + cid;
 
-    var menuItems = '<li role="none"><button type="button" data-comment-copy="' + cid + '">' + COPY_SVG + 'Copy link</button></li>';
+    var menuItems = '<li role="none"><button type="button" data-comment-copy="' + cid + '">' + COPY_SVG + t('comment.copylink', 'copy link') + '</button></li>';
     if (canDelete) {
       menuItems +=
+        '<li role="none"><button type="button" data-comment-edit="' + cid + '">' + EDIT_SVG + t('comment.edit', 'edit') + '</button></li>' +
         '<li role="none" class="post-menu-divider" aria-hidden="true"></li>' +
-        '<li role="none"><button type="button" class="menu-item-danger" data-comment-delete="' + cid + '">' + TRASH_SVG + 'Delete</button></li>';
+        '<li role="none"><button type="button" class="menu-item-danger" data-comment-delete="' + cid + '">' + TRASH_SVG + t('comment.delete', 'delete') + '</button></li>';
     }
-    menuItems += '<li role="none"><button type="button" class="menu-item-report" data-comment-report="' + cid + '">' + REPORT_SVG + 'Report</button></li>';
+    menuItems += '<li role="none"><button type="button" class="menu-item-report" data-comment-report="' + cid + '">' + REPORT_SVG + t('comment.report', 'report') + '</button></li>';
 
     /* Render author name as a clickable link when a username is known. */
     var authorOpen  = commenterUsername
@@ -758,7 +783,9 @@
             authorOpen + escAttr(displayName) +
               (isAuthor ? ' <span class="comment-author-badge" title="Original poster">Author</span>' : '') +
             authorClose +
-            '<span class="comment-time">' + timeAgo(c.created_at) + '</span>' +
+            '<span class="comment-time">' + timeAgo(c.created_at) +
+              (c.edited_at ? ' · <span class="comment-edited">' + t('comment.edited', 'edited') + '</span>' : '') +
+            '</span>' +
           '</div>' +
           '<div class="post-actions-menu">' +
             '<button class="button-icon post-menu-trigger" data-cdropdown="' + cid + '" aria-label="Comment options">' +
@@ -772,7 +799,7 @@
         '<div class="comment-body ql-editor" id="cbody-' + cid + '">' + safeHtml(c.content) + '</div>' +
         (!isReply
           ? '<footer class="comment-actions">' +
-              '<button type="button" class="reply-btn" data-reply-to="' + cid + '">Reply</button>' +
+              '<button type="button" class="reply-btn" data-reply-to="' + cid + '">' + t('comment.reply', 'reply') + '</button>' +
             '</footer>'
           : '') +
       '</article>';
@@ -1032,7 +1059,8 @@
     if (!_replyTarget || !_replyQuill) return;
 
     var plainText = _replyQuill.getText().trim();
-    if (!plainText) { _replyQuill.focus(); return; }
+    /* Allow an image-only reply (no text) — bail only if BOTH are empty. */
+    if (!plainText && collectQuillImages(_replyQuill, replyInlineImageUrls).length === 0) { _replyQuill.focus(); return; }
 
     var html      = _replyQuill.root.innerHTML;
     var parentCid = _replyTarget;
@@ -1224,6 +1252,121 @@
     });
   });
 
+  /* ── comment / reply edit (inline) ────────────────────────────
+     Replaces the comment body with a Quill editor pre-filled with the
+     current content. Save re-moderates (same as posting), updates the
+     row + edited_at, and frees any images dropped during the edit. */
+
+  var _editCid = null, _editQuill = null, _editOrigHtml = null, _editImgUrls = [];
+
+  function exitCommentEdit(restore) {
+    if (!_editCid) return;
+    var body = document.getElementById('cbody-' + _editCid);
+    if (body) {
+      if (restore && _editOrigHtml != null) body.innerHTML = _editOrigHtml;
+      body.classList.add('ql-editor');
+    }
+    _editCid = null; _editQuill = null; _editOrigHtml = null; _editImgUrls = [];
+  }
+
+  function enterCommentEdit(cid) {
+    if (_editCid) exitCommentEdit(true);
+    var body = document.getElementById('cbody-' + cid);
+    if (!body) return;
+    _editCid = cid;
+    _editOrigHtml = body.innerHTML;
+    _editImgUrls = [];
+
+    body.classList.remove('ql-editor');
+    body.innerHTML =
+      '<div class="inline-reply-quill-wrap"><div class="inline-reply-editor comment-edit-editor"></div></div>' +
+      '<div class="mod-error-wrap" style="display:none"></div>' +
+      '<div class="inline-reply-actions comment-edit-actions">' +
+        '<button type="button" class="irep-cancel" data-edit-cancel>' + t('comment.edit.cancel', 'cancel') + '</button>' +
+        '<button type="button" class="irep-submit" data-edit-save="' + cid + '">' + t('comment.edit.save', 'save') + '</button>' +
+      '</div>';
+
+    var editorDiv = body.querySelector('.comment-edit-editor');
+    _editQuill = new Quill(editorDiv, {
+      theme: 'snow',
+      modules: {
+        toolbar: {
+          container: [['bold', 'italic'], ['blockquote', 'image']],
+          handlers: { image: function () { uploadCommentImage(_editQuill, _editImgUrls); } }
+        }
+      }
+    });
+    /* Pre-fill with the comment's current rich content. */
+    try { _editQuill.clipboard.dangerouslyPasteHTML(_editOrigHtml); }
+    catch (_) { _editQuill.root.innerHTML = _editOrigHtml; }
+    if (window.SH_MEDIA && SH_MEDIA.wireQuillImageUpload) {
+      SH_MEDIA.wireQuillImageUpload(_editQuill, function () { return { db: db }; },
+        function (url) { _editImgUrls.push(url); });
+    }
+    _editQuill.on('text-change', function (d, o, src) {
+      if (src !== 'user') return;
+      var er = body.querySelector('.mod-error-wrap');
+      if (window.SH_MOD && er) window.SH_MOD.clearError(er);
+      var sv = body.querySelector('[data-edit-save]');
+      if (sv && sv.disabled && (sv.textContent || '').indexOf('…') === -1) sv.disabled = false;
+    });
+    _editQuill.focus();
+  }
+
+  function submitCommentEdit() {
+    if (!_editCid || !_editQuill) return;
+    var cid  = _editCid;
+    var body = document.getElementById('cbody-' + cid);
+    if (!body) { exitCommentEdit(false); return; }
+    var plain = _editQuill.getText().trim();
+    /* Allow an image-only comment/reply (no text). */
+    if (!plain && collectQuillImages(_editQuill, _editImgUrls).length === 0) { _editQuill.focus(); return; }
+    var html    = _editQuill.root.innerHTML;
+    var saveBtn = body.querySelector('[data-edit-save]');
+    var modErr  = body.querySelector('.mod-error-wrap');
+    if (window.SH_MOD) window.SH_MOD.clearError(modErr);
+    saveBtn.disabled = true; saveBtn.textContent = 'Checking…';
+
+    var imgs     = collectQuillImages(_editQuill, _editImgUrls);
+    var origUrls = window.SH_MEDIA ? SH_MEDIA.extractR2Urls(_editOrigHtml, []) : [];
+
+    (window.SH_MOD ? window.SH_MOD.check(plain, 'comment', imgs, _postAuthorId) : Promise.resolve({ allowed: true }))
+    .then(function (mod) {
+      if (!mod || !mod.allowed) {
+        saveBtn.disabled = false; saveBtn.textContent = t('comment.edit.save', 'save');
+        if (window.SH_MOD && mod) window.SH_MOD.showBlock(modErr, mod);
+        if (mod && mod.banned) saveBtn.disabled = true;
+        return null;
+      }
+      saveBtn.textContent = 'Saving…';
+      return db.from('comments')
+        .update({ content: safeHtml(html), edited_at: new Date().toISOString() })
+        .eq('id', cid);
+    }).then(function (res) {
+      if (res === null) return;
+      if (res.error) {
+        saveBtn.disabled = false; saveBtn.textContent = t('comment.edit.save', 'save');
+        showToast('Error: ' + (res.error.message || 'Could not save'));
+        return;
+      }
+      /* Free any images removed during the edit (server skips ones still in use). */
+      if (window.SH_MEDIA) {
+        var newUrls = SH_MEDIA.extractR2Urls(safeHtml(html), []);
+        var removed = origUrls.filter(function (u) { return newUrls.indexOf(u) === -1; });
+        if (removed.length) SH_MEDIA.purgeR2(removed, db);
+      }
+      _editCid = null; _editQuill = null; _editOrigHtml = null;
+      loadComments();
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-comment-edit]');
+    if (ed) { closeAllCommentMenus(); enterCommentEdit(ed.getAttribute('data-comment-edit')); return; }
+    if (e.target.closest('[data-edit-cancel]')) { exitCommentEdit(true); return; }
+    if (e.target.closest('[data-edit-save]'))   { submitCommentEdit(); return; }
+  });
+
   /* ── comment report - real report submitted via SH_MOD.report ── */
 
   document.addEventListener('click', async function (e) {
@@ -1405,7 +1548,8 @@
       if (!commentQuill) return;
 
       var plainText = commentQuill.getText().trim();
-      if (!plainText) { commentQuill.focus(); return; }
+      /* Allow an image-only comment (no text) — bail only if BOTH are empty. */
+      if (!plainText && collectQuillImages(commentQuill, commentInlineImageUrls).length === 0) { commentQuill.focus(); return; }
 
       var html = commentQuill.root.innerHTML;
 

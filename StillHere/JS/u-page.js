@@ -8,13 +8,21 @@
 (function () {
   'use strict';
 
-  /* ── Liked posts (shared with main feed via same localStorage key) ── */
-  var _uLiked = (function () {
-    try { return new Set(JSON.parse(localStorage.getItem('sh_liked_posts') || '[]')); }
-    catch (_) { return new Set(); }
-  })();
+  /* ── Liked posts ── scoped to identity (shares keys with the main feed):
+     anonymous viewers use the browser-wide key, signed-in users get a
+     per-account key, so an anon like never leaks into an account. */
+  var _currentUserId = null;
+  function _uLikedKey() {
+    return _currentUserId ? ('sh_liked_posts:' + _currentUserId) : 'sh_liked_posts';
+  }
+  var _uLiked = new Set();
+  function _uLoadLiked() {
+    try { _uLiked = new Set(JSON.parse(localStorage.getItem(_uLikedKey()) || '[]')); }
+    catch (_) { _uLiked = new Set(); }
+  }
+  _uLoadLiked();
   function _uSaveLiked() {
-    try { localStorage.setItem('sh_liked_posts', JSON.stringify([..._uLiked])); } catch (_) {}
+    try { localStorage.setItem(_uLikedKey(), JSON.stringify([..._uLiked])); } catch (_) {}
   }
 
   function _uToast(msg) {
@@ -90,7 +98,14 @@
     }
     var sb = window._sbClient;
 
-    loadProfile(sb, username);
+    /* Resolve who's viewing first, so likes load from the right identity
+       key before any story card is rendered. Never block on a failure. */
+    sb.auth.getUser().catch(function () { return { data: { user: null } }; })
+      .then(function (res) {
+        _currentUserId = (res && res.data && res.data.user) ? res.data.user.id : null;
+        _uLoadLiked();
+      })
+      .then(function () { loadProfile(sb, username); });
   }
 
   /* ──────────────────────────────────────────────────────────────

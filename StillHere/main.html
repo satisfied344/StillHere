@@ -79,18 +79,18 @@
     ]
   }
   </script>
-    <link rel="stylesheet" href="CSS/main-screen.css?v=8">
+    <link rel="stylesheet" href="CSS/main-screen.css?v=9">
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/nav-menu.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="JS/supabase-config.js" defer></script>
   <script src="JS/site-pings.js?v=2" defer></script>
-  <script src="JS/i18n.uk.js?v=16" defer></script>
-  <script src="JS/i18n.js?v=15" defer></script>
+  <script src="JS/i18n.uk.js?v=18" defer></script>
+  <script src="JS/i18n.js?v=17" defer></script>
   <script src="JS/session.js?v=2" defer></script>
   <script src="JS/notifications.js?v=16" defer></script>
   <script src="JS/moderation.js?v=10" defer></script>
-  <script src="JS/main-page.js?v=22" defer></script>
+  <script src="JS/main-page.js?v=23" defer></script>
   <script>
     /* ── Sidebar Home / Saved toggle ── */
     document.addEventListener('DOMContentLoaded', function () {
@@ -302,7 +302,7 @@
   <script src="JS/theme.js?v=4" defer></script>
 
   <!-- Widget / filter / card overrides previously inlined here were moved
-       to the end of CSS/main-screen.css?v=8 under the section header
+       to the end of CSS/main-screen.css?v=9 under the section header
        "Moved from main.html inline <style> blocks". Letters-widget
        styles (previously inline in the right-sidebar markup) moved too. -->
   <script src="JS/mobile-nav.js?v=20260607f" defer></script>
@@ -810,7 +810,7 @@
 
             
 
-            <!-- Letters mini-widget styles moved to CSS/main-screen.css?v=8
+            <!-- Letters mini-widget styles moved to CSS/main-screen.css?v=9
                  (section "Moved from main.html inline <style> blocks → Block B"). -->
 
             <script>
@@ -1027,11 +1027,11 @@
           <path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/>
         </svg>
       </div>
-      <h2 class="del-title" id="mainDelTitle">delete this post?</h2>
-      <p class="del-desc" id="mainDelDesc">this can't be undone.</p>
+      <h2 class="del-title" id="mainDelTitle" data-i18n="post.del.title">delete this post?</h2>
+      <p class="del-desc" id="mainDelDesc" data-i18n="post.del.desc">this can't be undone.</p>
       <div class="del-actions">
-        <button class="del-btn del-btn--cancel" id="mainDelCancel">cancel</button>
-        <button class="del-btn del-btn--confirm" id="mainDelConfirm">yes, delete</button>
+        <button class="del-btn del-btn--cancel" id="mainDelCancel" data-i18n="post.del.cancel">cancel</button>
+        <button class="del-btn del-btn--confirm" id="mainDelConfirm" data-i18n="post.del.confirm">yes, delete</button>
       </div>
     </div>
   </div>

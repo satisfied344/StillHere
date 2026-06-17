@@ -871,7 +871,7 @@ html[data-theme="dark"] .tag.tag-no-advice {
   display: grid;
   gap: 3px;
   margin-top: 12px;
-  max-width: 520px;
+  max-width: 460px;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -897,7 +897,7 @@ html[data-theme="dark"] .tag.tag-no-advice {
 }
 .post-media-strip--1 .post-media-thumb-img {
   width: auto; height: auto;
-  max-width: 100%; max-height: 510px;
+  max-width: 100%; max-height: 400px;
   object-fit: contain;
   border-radius: 16px;
 }
@@ -1492,7 +1492,7 @@ html[data-theme="dark"] .tag.tag-no-advice {
 .post-media-grid img,
 .post-media-grid video {
   max-width: 100%;
-  max-height: 500px;
+  max-height: 400px;
   width: auto;
   height: auto;
   object-fit: contain;

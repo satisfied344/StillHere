@@ -178,13 +178,23 @@ document.addEventListener('click', function (e) {
    Liked-posts set - persisted in localStorage
    ───────────────────────────────────────────── */
 
-var _likedPosts = (function () {
-  try { return new Set(JSON.parse(localStorage.getItem('sh_liked_posts') || '[]')); }
-  catch (e) { return new Set(); }
-})();
+/* Likes are scoped to identity: an anonymous viewer uses the browser-wide
+   key, a signed-in user gets a per-account key. So a like placed while
+   anonymous does not follow you into an account (and vice-versa).
+   _currentUserId is filled once auth resolves; _loadLiked() is re-run then
+   (before the feed renders) so cards show the right state. */
+function _likedKey() {
+  return _currentUserId ? ('sh_liked_posts:' + _currentUserId) : 'sh_liked_posts';
+}
+var _likedPosts = new Set();
+function _loadLiked() {
+  try { _likedPosts = new Set(JSON.parse(localStorage.getItem(_likedKey()) || '[]')); }
+  catch (e) { _likedPosts = new Set(); }
+}
+_loadLiked();
 
 function _saveLiked() {
-  try { localStorage.setItem('sh_liked_posts', JSON.stringify([..._likedPosts])); } catch (e) {}
+  try { localStorage.setItem(_likedKey(), JSON.stringify([..._likedPosts])); } catch (e) {}
 }
 
 /* ── Saved posts set - persisted in localStorage ── */
@@ -1304,6 +1314,8 @@ document.addEventListener('click', async function (e) {
       var postsRes = results[1];
       _currentUserId = (userRes && userRes.data && userRes.data.user)
         ? userRes.data.user.id : null;
+      /* Load likes for this identity before rendering cards. */
+      _loadLiked();
       processPostsResult(postsRes);
     }).catch(function (err) {
       // Unexpected rejection (should never happen since getUser is caught above)
