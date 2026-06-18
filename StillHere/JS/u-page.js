@@ -53,16 +53,26 @@
           : window.SH_I18N.t('main.post.support');
       }
       if (active) _uLiked.add(postId); else _uLiked.delete(postId);
-      _uSaveLiked();
       _uToast(window.SH_I18N
         ? window.SH_I18N.t(active ? 'main.toast.presence' : 'main.toast.presence.off')
         : (active ? 'they know someone is here.' : 'okay - quietly stepping back.'));
-      /* Persist to DB */
-      if (window._sbClient) {
-        var fn = active ? 'increment_support' : 'decrement_support';
-        window._sbClient.rpc(fn, { post_id: postId }).then(function (r) {
-          if (r && r.error) console.warn('[u-support-rpc]', fn, r.error.message);
-        });
+      var sb = window.__shSharedSupabase || window._sbClient;
+      if (_currentUserId && sb) {
+        /* Signed in → durable per-account like (trigger keeps the count). */
+        var q = active
+          ? sb.from('post_likes').upsert({ post_id: postId, user_id: _currentUserId },
+              { onConflict: 'post_id,user_id', ignoreDuplicates: true })
+          : sb.from('post_likes').delete().eq('post_id', postId).eq('user_id', _currentUserId);
+        q.then(function (r) { if (r && r.error) console.warn('[u-like]', r.error.message); });
+      } else {
+        /* Anonymous → localStorage + count RPC. */
+        _uSaveLiked();
+        if (sb) {
+          var fn = active ? 'increment_support' : 'decrement_support';
+          sb.rpc(fn, { post_id: postId }).then(function (r) {
+            if (r && r.error) console.warn('[u-support-rpc]', fn, r.error.message);
+          });
+        }
       }
     }
 
@@ -106,6 +116,14 @@
       .catch(function () { return { data: { user: null } }; })
       .then(function (res) {
         _currentUserId = (res && res.data && res.data.user) ? res.data.user.id : null;
+        /* Signed in → read likes from the server table (durable, per-account).
+           Anonymous → localStorage. Either way resolve before rendering. */
+        if (_currentUserId) {
+          return sb.from('post_likes').select('post_id').eq('user_id', _currentUserId)
+            .then(function (lr) {
+              _uLiked = new Set(((lr && lr.data) || []).map(function (x) { return x.post_id; }));
+            }, function () { _uLoadLiked(); });
+        }
         _uLoadLiked();
       })
       .then(function () { loadProfile(sb, username); });

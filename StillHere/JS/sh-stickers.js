@@ -103,7 +103,16 @@
          by max-width and contained without distortion. */
       '  height:196px;width:auto;max-width:340px;max-height:none;display:inline-block;',
       '  border:0!important;background:transparent!important;border-radius:0;',
-      '  margin:2px 4px;cursor:default;object-fit:contain;box-shadow:none}'
+      '  margin:2px 4px;cursor:default;object-fit:contain;box-shadow:none}',
+      /* On phones the labelled pill is too wide and wraps the toolbar onto a
+         second row — drop the label there so it's a compact icon button that
+         stays inline with the formatting icons. */
+      '@media (max-width:768px){',
+      '  .ql-toolbar button.ql-sh-sticker .ql-sh-sticker-label{display:none}',
+      '  .ql-toolbar button.ql-sh-sticker{width:34px!important;height:34px!important;',
+      '    padding:0!important;gap:0;justify-content:center}',
+      '  .ql-toolbar button.ql-sh-sticker svg{width:20px;height:20px}',
+      '}'
     ].join('\n');
     document.head.appendChild(st);
   }

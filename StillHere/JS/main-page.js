@@ -284,25 +284,33 @@ document.addEventListener('click', function (e) {
         : (active ? 'they know someone is here.' : 'okay - quietly stepping back.'));
     }
 
-    /* Persist liked state in localStorage */
     if (postId) {
       if (active) _likedPosts.add(postId);
       else        _likedPosts.delete(postId);
-      _saveLiked();
-    }
 
-    /* Persist count to DB if Supabase is available. Re-use the
-       shared client (created once by session.js / supabase-config)
-       so the call carries the user's session, and surface any error
-       via console so failed RPCs aren't silent black holes. */
-    if (postId && window.SH_SUPABASE_URL && window.supabase) {
-      if (!window._sbClient) {
-        window._sbClient = window.supabase.createClient(window.SH_SUPABASE_URL, window.SH_SUPABASE_KEY);
+      var sb = window.__shSharedSupabase || window._sbClient ||
+        ((window.supabase && window.SH_SUPABASE_URL)
+          ? window.supabase.createClient(window.SH_SUPABASE_URL, window.SH_SUPABASE_KEY) : null);
+
+      if (_currentUserId && sb) {
+        /* Signed in → durable per-account like in `post_likes`. A DB trigger
+           keeps posts.support_count in sync, so we do NOT call the count RPC
+           here (that would double-count). */
+        var q = active
+          ? sb.from('post_likes').upsert({ post_id: postId, user_id: _currentUserId },
+              { onConflict: 'post_id,user_id', ignoreDuplicates: true })
+          : sb.from('post_likes').delete().eq('post_id', postId).eq('user_id', _currentUserId);
+        q.then(function (res) { if (res && res.error) console.warn('[like]', res.error.message); });
+      } else {
+        /* Anonymous → localStorage for state + count RPC for the number. */
+        _saveLiked();
+        if (sb) {
+          var fn = active ? 'increment_support' : 'decrement_support';
+          sb.rpc(fn, { post_id: postId }).then(function (res) {
+            if (res && res.error) console.warn('[support-rpc]', fn, res.error.message);
+          });
+        }
       }
-      var fn  = active ? 'increment_support' : 'decrement_support';
-      window._sbClient.rpc(fn, { post_id: postId }).then(function (res) {
-        if (res && res.error) console.warn('[support-rpc]', fn, res.error.message);
-      });
     }
   }
 
@@ -1318,9 +1326,20 @@ document.addEventListener('click', async function (e) {
       var postsRes = results[1];
       _currentUserId = (userRes && userRes.data && userRes.data.user)
         ? userRes.data.user.id : null;
-      /* Load likes for this identity before rendering cards. */
-      _loadLiked();
-      processPostsResult(postsRes);
+      /* Likes:
+         • signed in → read from the server `post_likes` table (durable,
+           per-account, survives storage clears and works across devices);
+         • anonymous → localStorage (best effort). */
+      if (_currentUserId) {
+        db.from('post_likes').select('post_id').eq('user_id', _currentUserId)
+          .then(function (lr) {
+            _likedPosts = new Set(((lr && lr.data) || []).map(function (x) { return x.post_id; }));
+            processPostsResult(postsRes);
+          }, function () { _loadLiked(); processPostsResult(postsRes); });
+      } else {
+        _loadLiked();
+        processPostsResult(postsRes);
+      }
     }).catch(function (err) {
       // Unexpected rejection (should never happen since getUser is caught above)
       console.error('fetchPosts unexpected error:', err);

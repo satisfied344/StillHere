@@ -354,11 +354,20 @@
       _currentUserId = (_authRes && _authRes.data && _authRes.data.user) ? _authRes.data.user.id : null;
       _postAuthorId  = postRes.data.user_id || null;
 
-      /* Now that we know who is viewing, reload likes for THIS identity
-         (per-account when signed in, browser-wide when anonymous) and
-         re-sync the heart so an anon like doesn't leak into an account. */
-      _loadLiked();
-      if (_applyHeartState) _applyHeartState();
+      /* Like state for THIS post:
+         • signed in → authoritative `post_likes` row (durable, per-account);
+         • anonymous → localStorage. */
+      if (_currentUserId) {
+        db.from('post_likes').select('post_id')
+          .eq('user_id', _currentUserId).eq('post_id', postId).maybeSingle()
+          .then(function (lr) {
+            if (lr && lr.data) _likedPosts.add(postId); else _likedPosts.delete(postId);
+            if (_applyHeartState) _applyHeartState();
+          }, function () { _loadLiked(); if (_applyHeartState) _applyHeartState(); });
+      } else {
+        _loadLiked();
+        if (_applyHeartState) _applyHeartState();
+      }
 
       /* If the profiles join wasn't available (FK missing), fetch profile
          separately so we still get the author name and avatar. */
@@ -499,13 +508,21 @@
 
       if (nowActive) _likedPosts.add(postId);
       else           _likedPosts.delete(postId);
-      _saveLiked();
-      /* Log RPC errors so a silent failure (RLS, stale schema, etc.)
-         shows up in DevTools instead of vanishing. */
-      db.rpc(nowActive ? 'increment_support' : 'decrement_support', { post_id: postId })
-        .then(function (res) {
-          if (res && res.error) console.warn('[support-rpc]', res.error.message);
-        });
+
+      if (_currentUserId) {
+        /* Signed in → durable per-account like in `post_likes`. A DB trigger
+           keeps support_count in sync, so no count RPC here. */
+        var q = nowActive
+          ? db.from('post_likes').upsert({ post_id: postId, user_id: _currentUserId },
+              { onConflict: 'post_id,user_id', ignoreDuplicates: true })
+          : db.from('post_likes').delete().eq('post_id', postId).eq('user_id', _currentUserId);
+        q.then(function (res) { if (res && res.error) console.warn('[like]', res.error.message); });
+      } else {
+        /* Anonymous → localStorage + count RPC. */
+        _saveLiked();
+        db.rpc(nowActive ? 'increment_support' : 'decrement_support', { post_id: postId })
+          .then(function (res) { if (res && res.error) console.warn('[support-rpc]', res.error.message); });
+      }
     });
   }
 

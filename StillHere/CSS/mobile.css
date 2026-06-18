@@ -2425,3 +2425,41 @@
     padding: 6px 12px !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   MOBILE PERFORMANCE
+   backdrop-filter: blur(...) forces the browser to re-render the blur on
+   every frame while the page scrolls underneath. On phones this is the
+   single biggest cause of janky, laggy scrolling — it makes EVERY element
+   feel slow because the whole compositor is busy. The navbar and side
+   drawer already drop their blur on mobile (see above); this sweeps up any
+   remaining blurred surface (dropdowns, overlays, cards) so nothing forces
+   a per-frame blur repaint on a phone.
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* THE big one: every page paints a full-screen, position:fixed paper-grain
+     overlay (body::before) that combines an SVG noise filter with
+     mix-blend-mode: multiply. Because of the blend mode the browser has to
+     RE-BLEND that whole-screen layer against the page on every scroll frame —
+     an SVG filter + blend, full-viewport, every frame. On phones this alone
+     makes the entire UI feel delayed and stuttery. It's purely decorative
+     grain, so drop it on mobile. */
+  body::before {
+    display: none !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  /* Belt-and-suspenders: neutralise any remaining mix-blend-mode on phones
+     (decorative doodles/textures) — it forces costly per-frame compositing
+     and the affected elements are decorative or already hidden on mobile. */
+  body::after,
+  [class*="doodle"], [class*="texture"], [class*="grain"], .d-img {
+    mix-blend-mode: normal !important;
+  }
+}

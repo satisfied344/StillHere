@@ -1060,6 +1060,13 @@ a.comment-author-link:hover {
 .ql-editor { color: var(--ink); }
 .ql-editor.ql-blank::before { color: var(--ink-light) !important; font-style: normal !important; }
 
+/* iOS auto-zooms the viewport when a focused field's font-size is < 16px.
+   Tapping "reply" focuses the editor, which was 14px → the screen zoomed in.
+   Bump the editor to 16px on phones so focusing it never triggers a zoom. */
+@media (max-width: 768px) {
+  .ql-container.ql-snow { font-size: 16px !important; }
+}
+
 /* ══════════════════════════════════════════════════════
    SIDEBAR
    ══════════════════════════════════════════════════════ */
