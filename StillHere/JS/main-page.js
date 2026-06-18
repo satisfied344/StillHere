@@ -178,6 +178,12 @@ document.addEventListener('click', function (e) {
    Liked-posts set - persisted in localStorage
    ───────────────────────────────────────────── */
 
+/* Current viewer's id. MUST live in this outer scope (not inside the feed
+   IIFE below) because _likedKey/_loadLiked/_saveLiked and the click handler
+   here all read it — putting it only inside the IIFE made every reference
+   throw a ReferenceError (swallowed by try/catch), so likes never saved. */
+var _currentUserId = null;
+
 /* Likes are scoped to identity: an anonymous viewer uses the browser-wide
    key, a signed-in user gets a per-account key. So a like placed while
    anonymous does not follow you into an account (and vice-versa).
@@ -683,7 +689,8 @@ document.addEventListener('click', async function (e) {
   /* ── post cache + filter state ── */
 
   var allPosts    = [];
-  var _currentUserId = null;
+  /* _currentUserId is declared in the outer scope (above) so the like
+     helpers there can read it — do not redeclare it here. */
   var activeLangs = {};   // { en: true, ru: true, … }
   var activeModes       = {};    // { 'support': true, 'no-advice': true } - both can be active
   var activeTopic       = '';    // legacy single-topic state (kept for URL-deep-link compat)

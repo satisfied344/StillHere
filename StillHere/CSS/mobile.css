@@ -1732,8 +1732,10 @@
      border already visually separates it from the compose section below.
      Keeping both borders created the "2 lines" the user reported. */
   .post-footer { margin-top: 16px !important; padding-top: 0 !important; border-top: none !important; }
-  /* Ensure comment section has visible horizontal breathing room */
-  .comments-section { padding: 0 14px 14px !important; }
+  /* Comments must line up edge-to-edge with the post + composer (which have
+     no side padding on mobile). The old 14px side padding made every comment
+     card 28px narrower than the post/composer above them. */
+  .comments-section { padding: 0 0 14px !important; }
   /* Preserve the requested 16px/20px padding on mobile too */
   .comment-card, .reply-card { padding: 16px 20px !important; }
   /* Reduce the oversized gap between comment text and Reply button */

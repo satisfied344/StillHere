@@ -345,11 +345,11 @@
                              ru: 'эта страница рассказывает, как StillHere тихо развивается, маленькие решения, аккуратные правки, <em>фиксы</em>, пришедшие из ваших отзывов, и что мы делаем дальше.' },
 
     'up.stat.version':     { en: 'version',          ru: 'версия' },
-    'up.stat.codename':    { en: 'stick around',     ru: 'остаёмся рядом' },
+    'up.stat.codename':    { en: 'held tight',       ru: 'держим крепко' },
     'up.stat.updated':     { en: 'last updated',     ru: 'обновлено' },
-    'up.stat.updated.value':{ en: 'june 17, 2026',   ru: '17 июня 2026' },
+    'up.stat.updated.value':{ en: 'june 18, 2026',   ru: '18 июня 2026' },
     'up.stat.commits':     { en: 'commits',          ru: 'изменений' },
-    'up.stat.commits.value':{ en: '121 on main',     ru: '121 в main' },
+    'up.stat.commits.value':{ en: '128 on main',     ru: '128 в main' },
 
     'up.timeline.title':   { en: 'timeline',         ru: 'хронология' },
     'up.timeline.hint':    { en: 'newest first',     ru: 'сначала новые' },
@@ -362,6 +362,21 @@
     'up.tag.security':     { en: 'security',         ru: 'безопасность' },
     'up.tag.ai':           { en: 'ai support',       ru: 'AI-спутник' },
     'up.tag.perf':         { en: 'performance',      ru: 'производительность' },
+
+    /* Entry: June 18, 2026 - 1.0.3: likes that stick + phone smoothness */
+    'up.e0618.date':       { en: 'june 18, 2026',    ru: '18 июня 2026' },
+    'up.e0618.title':      { en: 'your likes finally stay, and phones breathe easier',
+                             ru: 'лайки наконец остаются, а телефонам легче дышать' },
+    'up.e0618.lede':       { en: 'a fix-it release. likes are now saved on the server, tied to your account, so they survive reloads and follow you across devices. and a heavy effect that made phones stutter is gone.',
+                             ru: 'релиз-починка. лайки теперь сохраняются на сервере, привязаны к аккаунту, поэтому переживают перезагрузку и следуют за тобой между устройствами. а тяжёлый эффект, от которого телефоны тормозили, убран.' },
+    'up.e0618.li1':        { en: '<strong>likes are saved for real</strong>, signed-in likes now live on the server tied to your account, so they hold through reloads, cleared storage and across devices. a quiet bug meant they silently never saved on the feed before, now fixed',
+                             ru: '<strong>лайки реально сохраняются</strong>, в аккаунте лайки теперь живут на сервере и привязаны к тебе, поэтому держатся после перезагрузки, очистки хранилища и между устройствами. из-за тихого бага в ленте они раньше молча не сохранялись, теперь починено' },
+    'up.e0618.li2':        { en: '<strong>much smoother on phones</strong>, a full-screen paper-grain effect was forcing the whole screen to re-render on every scroll. it\'s gone on mobile and the lag with it',
+                             ru: '<strong>заметно плавнее на телефонах</strong>, полноэкранный эффект «зерна бумаги» заставлял весь экран перерисовываться на каждом скролле. на мобильных он убран, а вместе с ним и тормоза' },
+    'up.e0618.li3':        { en: '<strong>stickers, more polish</strong>, bigger in posts and in the picker, the tray stays glued to its button and tucks neatly behind the navbar, closes with a soft animation, and a batch that showed up broken in production is fixed',
+                             ru: '<strong>стикеры, ещё шлифовки</strong>, крупнее в постах и в выборе, панелька держится за свою кнопку и аккуратно прячется за навбаром, закрывается с мягкой анимацией, а партия, что в проде показывалась битой, починена' },
+    'up.e0618.li4':        { en: '<strong>small phone fixes</strong>, tapping reply no longer zooms the screen, the sticker button is a clean square that stays on one row, and comments now line up with the post width',
+                             ru: '<strong>мелкие правки для телефона</strong>, тап по «ответить» больше не зумит экран, кнопка стикера — ровный квадрат и держится в одну строку, а комментарии теперь совпадают по ширине с постом' },
 
     /* Entry: June 17, 2026 - 1.0.2: stickers + sign-in stability */
     'up.e0617b.date':      { en: 'june 17, 2026',    ru: '17 июня 2026' },

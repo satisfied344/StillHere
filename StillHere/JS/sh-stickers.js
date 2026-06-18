@@ -76,8 +76,12 @@
       '.sh-sticker-pop{position:fixed;z-index:99;width:392px;max-width:calc(100vw - 24px);',
       '  max-height:368px;overflow-y:auto;padding:10px;border-radius:14px;',
       '  background:var(--paper-2,#fffdf7);border:1px solid var(--line-soft,rgba(0,0,0,.12));',
-      '  box-shadow:0 12px 34px rgba(0,0,0,.28);display:none}',
-      '.sh-sticker-pop.is-open{display:block}',
+      '  box-shadow:0 12px 34px rgba(0,0,0,.28);',
+      /* Open/close via opacity+transform (not display) so it fades/slides
+         shut — same gentle close animation as the notifications panel. */
+      '  opacity:0;visibility:hidden;transform:translateY(-6px);',
+      '  transition:opacity .18s ease,visibility .18s ease,transform .18s ease}',
+      '.sh-sticker-pop.is-open{opacity:1;visibility:visible;transform:translateY(0)}',
       '.sh-sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}',
       '.sh-sticker-cell{display:flex;align-items:center;justify-content:center;',
       '  padding:6px;border:0;background:transparent;border-radius:10px;cursor:pointer;',
