@@ -626,6 +626,110 @@ a.post-avatar-link:hover {
   transform: translateY(-1px);
 }
 
+/* ── Translate post (JS/post-translate.js) ──
+   Small split pill under the body: [globe Translate | English ▾].
+   Quiet by default, warms to the accent on hover like .action-btn. */
+.post-translate { margin-top: 18px; }
+.post-translate[hidden],
+.pt-note[hidden] { display: none !important; }
+.pt-bar { display: flex; align-items: center; }
+.pt-pill {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: transparent;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.pt-pill:hover,
+.post-translate.pt-menu-open .pt-pill { border-color: rgba(214, 83, 60, 0.22); }
+.post-translate.is-translated .pt-pill {
+  border-color: rgba(214, 83, 60, 0.28);
+  background: rgba(214, 83, 60, 0.04);
+}
+.pt-main,
+.pt-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pt-main { padding: 0 11px 0 12px; border-radius: 999px 0 0 999px; }
+.pt-lang-btn { padding: 0 11px 0 10px; border-radius: 0 999px 999px 0; color: var(--ink-mid); }
+.pt-main:hover,
+.pt-lang-btn:hover,
+.pt-lang-btn[aria-expanded="true"] {
+  color: var(--accent-2);
+  background: rgba(214, 83, 60, 0.06);
+}
+.post-translate.is-translated .pt-main { color: var(--accent-2); }
+.pt-main:disabled { cursor: progress; opacity: 0.8; }
+.pt-main:disabled:hover { background: transparent; color: var(--ink-soft); }
+.pt-main:focus-visible,
+.pt-lang-btn:focus-visible {
+  outline: 2px solid rgba(214, 83, 60, 0.45);
+  outline-offset: -2px;
+}
+.pt-div { width: 1px; align-self: center; height: 16px; background: var(--line-soft); }
+.pt-icon { flex-shrink: 0; }
+.pt-caret { flex-shrink: 0; opacity: 0.7; transition: transform 0.2s ease; }
+.pt-lang-btn[aria-expanded="true"] .pt-caret { transform: rotate(180deg); }
+.pt-spin { animation: ptSpin 0.8s linear infinite; }
+@keyframes ptSpin { to { transform: rotate(360deg); } }
+
+.pt-lang { position: relative; display: inline-flex; }
+/* Reuses .post-menu-down; anchored to the left edge of the language
+   chip so it never spills past the card on narrow screens. */
+.pt-lang-menu.post-menu-down {
+  left: -1px;
+  right: auto;
+  min-width: 172px;
+  transform-origin: top left;
+}
+.post-translate.pt-up .pt-lang-menu.post-menu-down {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom left;
+}
+.pt-lang-menu.post-menu-down {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.pt-lang-menu button { justify-content: space-between; }
+.pt-lang-menu .pt-check { display: none; flex-shrink: 0; }
+.pt-lang-menu button.is-active { color: var(--accent-2) !important; font-weight: 600; }
+.pt-lang-menu button.is-active .pt-check { display: block; }
+/* The card animates (transform → own stacking context); lift it while
+   the menu is open so the compose card below can't cover the menu. */
+.post-card:has(.post-translate.pt-menu-open) { z-index: 20; }
+
+.pt-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-mid);
+  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pt-note-icon { flex-shrink: 0; margin-top: 2px; opacity: 0.85; }
+@media (max-width: 640px) {
+  /* Comfortable tap targets on phones. */
+  .pt-main, .pt-lang-btn { min-height: 36px; font-size: 13px; }
+}
+.pt-note--error { color: var(--accent-2); }
+
 .heart-icon--filled { display: none; color: var(--accent-2); }
 .heart-btn[aria-pressed="true"] .heart-icon--outline { display: none; }
 .heart-btn[aria-pressed="true"] .heart-icon--filled  { display: block; animation: heartPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }

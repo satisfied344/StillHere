@@ -42,6 +42,12 @@ window.SH_TURNSTILE_SITEKEY = '0x4AAAAAADZjG6fbDDOBA61r';
       }
       return realCreate(url, key, opts);
     };
+    /* Escape hatch for the one place that needs a SECOND, deliberately
+       separate session: private-support guests. Their anonymous sign-in
+       lives under its own storageKey so the rest of the site keeps
+       seeing them as signed out (no "Sign out" in the nav, no profile).
+       A distinct storageKey is what makes two GoTrueClients safe. */
+    window.supabase.__shCreateIsolated = realCreate;
     window.supabase.__shPatched = true;
     return true;
   }

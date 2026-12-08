@@ -290,6 +290,10 @@
       }
     }
 
+    /* The DOM was just rebuilt from the database: drop any
+       translation state so the translate pill starts fresh. */
+    if (window.SH_POST_TRANSLATE) window.SH_POST_TRANSLATE.reset();
+
     var state = document.getElementById('post-state');
     var page  = document.getElementById('post-page');
     if (state) state.style.display = 'none';

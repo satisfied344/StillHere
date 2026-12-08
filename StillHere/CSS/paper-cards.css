@@ -14,6 +14,7 @@
      • updates    — only the version/commits card (.up-hero-stats)
      • profile/u  — only the profile identity card (.pf-card)
      • letters    — only the "how this works" card (.ql-hero-card)
+     • private support — only the "how it works" note (.ps-paper-note)
    Everywhere else is the plain dark/light theme.
 
    Each selector is listed twice — bare (light + any --paper-soft cards) and
@@ -26,11 +27,13 @@
 .ct-hero-card,
 .cs-paper-note,
 .ql-hero-card,
+.ps-paper-note,
 html[data-theme="dark"] .ab-hero-card, html[data-theme="dark"] .ab-paper-note,
 html[data-theme="dark"] .ab-stats, html[data-theme="dark"] .ab-origin-mock,
 html[data-theme="dark"] .ct-hero-card,
 html[data-theme="dark"] .cs-paper-note,
-html[data-theme="dark"] .ql-hero-card {
+html[data-theme="dark"] .ql-hero-card,
+html[data-theme="dark"] .ps-paper-note {
   /* warm aged paper — a touch darker than the index cards */
   background-color: #e3d8bc !important;
   background-image: repeating-linear-gradient(0deg,
@@ -62,7 +65,8 @@ html[data-theme="dark"] .up-hero-stats, html[data-theme="dark"] .st-strip {
 
 /* ── Scotch tape on these cards reads too faint — make it less transparent. ── */
 .ab-hero-card::before, .ct-hero-card::before, .up-hero-stats::before,
-.ql-hero-card::before, .cs-paper-note::before, .pf-card::before {
+.ql-hero-card::before, .cs-paper-note::before, .pf-card::before,
+.ps-paper-note::before {
   background: rgba(214, 83, 60, 0.36) !important;
 }
 .ab-story-art-paper::before {
