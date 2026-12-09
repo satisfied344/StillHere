@@ -345,11 +345,11 @@
                              ru: 'эта страница рассказывает, как StillHere тихо развивается, маленькие решения, аккуратные правки, <em>фиксы</em>, пришедшие из ваших отзывов, и что мы делаем дальше.' },
 
     'up.stat.version':     { en: 'version',          ru: 'версия' },
-    'up.stat.codename':    { en: 'held tight',       ru: 'держим крепко' },
+    'up.stat.codename':    { en: 'not alone',       ru: 'не в одиночку' },
     'up.stat.updated':     { en: 'last updated',     ru: 'обновлено' },
     'up.stat.updated.value':{ en: 'december 9, 2026', ru: '9 декабря 2026' },
     'up.stat.commits':     { en: 'commits',          ru: 'изменений' },
-    'up.stat.commits.value':{ en: '128 on main',     ru: '128 в main' },
+    'up.stat.commits.value':{ en: '120+ on main',     ru: '120+ в main' },
 
     'up.timeline.title':   { en: 'timeline',         ru: 'хронология' },
     'up.timeline.hint':    { en: 'newest first',     ru: 'сначала новые' },
@@ -364,6 +364,14 @@
     'up.tag.perf':         { en: 'performance',      ru: 'производительность' },
 
     /* Entry: June 18, 2026 - 1.0.3: likes that stick + phone smoothness */
+    'up.e1209b.date': { en: 'december 9, 2026 · v1.1', ru: '9 декабря 2026 · v1.1' },
+    'up.e1209b.title': { en: '1.1: you don\'t have to sit with it alone', ru: '1.1: не обязательно быть с этим одному' },
+    'up.e1209b.lede': { en: 'the biggest update yet. you can now talk privately with another person who\'s here too, the ai companion was rewritten from scratch, and the crisis page became something you can actually use in a hard moment.', ru: 'самое большое обновление. теперь можно поговорить наедине с другим человеком, который тоже здесь, ai-спутник переписан с нуля, а страница помощи стала тем, чем правда можно воспользоваться в тяжёлый момент.' },
+    'up.e1209b.li1': { en: '<strong>private support</strong>, ask for someone to talk to and a person who\'s around can pick it up. one-on-one, anonymous, no names and no links. your ask waits up to 5 minutes, either of you can leave at any moment, and you can report a chat if something feels wrong', ru: '<strong>приватная поддержка</strong>, попроси собеседника, и кто-то, кто сейчас рядом, откликнется. один на один, анонимно, без имён и ссылок. запрос ждёт до 5 минут, любой из вас может уйти в любой момент, а если что-то не так, на чат можно пожаловаться' },
+    'up.e1209b.li2': { en: '<strong>a new ai companion</strong>, rewritten to sound like a person who stays, not a pamphlet. it\'s honest that it\'s an ai, keeps its excitement for your good news, stays calm with the heavy stuff, and brings up crisis lines only when things are really serious', ru: '<strong>новый ai-спутник</strong>, переписан так, чтобы звучать как человек, который остаётся рядом, а не как брошюра. честно говорит, что он ai, радуется вслух только твоим хорошим новостям, спокоен в тяжёлом и предлагает линии помощи, только когда всё правда серьёзно' },
+    'up.e1209b.li3': { en: '<strong>crisis resources, redesigned</strong>, one big call button with the emergency number for where you are, the lines closest to you on top, a search that stays with you down the list, a breathing circle for a racing heart, and what to do if you\'re worried about someone else', ru: '<strong>новая страница помощи</strong>, одна большая кнопка звонка с экстренным номером для твоей страны, ближайшие линии сверху, поиск, который не теряется при прокрутке, дыхательный круг для момента, когда колотится сердце, и что делать, если переживаешь за другого' },
+    'up.e1209b.li4': { en: '<strong>livelier, and lighter</strong>, pages now ease in softly as you scroll (off if your device asks for less motion). the ukrainian translation only loads for people who use it, so every page is about 50 kb lighter for everyone else', ru: '<strong>живее и легче</strong>, страницы мягко проявляются при прокрутке (выключено, если устройство просит меньше движения). украинский перевод загружается только тем, кто им пользуется, поэтому для остальных каждая страница легче примерно на 50 кб' },
+    'up.e1209b.li5': { en: '<strong>quiet fixes</strong>, two people answering the same ask at once could end up in two chats, guest accounts for private support can no longer post to the feed, and the gentle check before a chat message now says "send it anyway" instead of "post it anyway"', ru: '<strong>тихие исправления</strong>, если двое отвечали на один запрос одновременно, человек мог попасть в два чата, гостевые аккаунты приватной поддержки больше не могут публиковать в ленту, а мягкая проверка перед сообщением в чате теперь говорит «всё равно отправить», а не «всё равно опубликовать»' },
     'up.e1209.date': { en: 'december 9, 2026', ru: '9 декабря 2026' },
     'up.e1209.title': { en: 'read any post in your language, and a gentler way to say "i\'m worried about them"', ru: 'читай любой пост на своём языке, и бережный способ сказать «я за него переживаю»' },
     'up.e1209.lede': { en: 'posts here come in many languages now, so you can translate one with a tap. and when a post sounds like someone may be in danger, reporting it no longer hides it: it sends them a quiet note with crisis lines instead.', ru: 'посты здесь теперь на многих языках, и любой можно перевести в одно касание. а если пост звучит так, будто человеку может грозить опасность, жалоба больше не скрывает его: вместо этого автор получает тихое сообщение с линиями помощи.' },
@@ -2103,6 +2111,30 @@
     'dc.cr.meta.247.val':  { en: 'most of them',                      ru: 'большинство' },
 
     'dc.cr.alert.head':    { en: 'if you are in immediate danger',    ru: 'если опасность прямо сейчас' },
+    'dc.meta.dec2026': { en: 'december 2026', ru: 'декабрь 2026' },
+    'dc.cr.now.eyebrow': { en: 'right now', ru: 'прямо сейчас' },
+    'dc.cr.now.title': { en: 'in danger <em>right now?</em>', ru: 'в опасности <em>прямо сейчас?</em>' },
+    'dc.cr.now.text': { en: 'call emergency services. you won\'t be bothering anyone, this is exactly what they\'re for.', ru: 'позвони в экстренную службу. ты никому не помешаешь, они существуют именно для этого.' },
+    'dc.cr.now.call': { en: 'call', ru: 'позвонить' },
+    'dc.cr.now.talk': { en: 'talk to a crisis line', ru: 'поговорить с линией помощи' },
+    'dc.cr.now.where.generic': { en: '112 works from a mobile phone in most of the world. other numbers are just below.', ru: '112 работает с мобильного почти по всему миру. другие номера чуть ниже.' },
+    'dc.cr.now.where': { en: 'this is the emergency number for where you seem to be. if it\'s not right, the numbers below will help.', ru: 'это экстренный номер для места, где ты, похоже, находишься. если он не подходит, ниже есть другие.' },
+    'dc.cr.br.title': { en: 'if your heart is racing', ru: 'если сердце колотится' },
+    'dc.cr.br.text': { en: 'follow the circle for a minute. nothing to fix, just breathing.', ru: 'подыши вместе с кругом минуту. ничего не нужно решать, просто дыши.' },
+    'dc.cr.br.start': { en: 'start', ru: 'начать' },
+    'dc.cr.br.in': { en: 'breathe in', ru: 'вдох' },
+    'dc.cr.br.out': { en: 'breathe out', ru: 'выдох' },
+    'dc.cr.near': { en: 'closest to you', ru: 'ближе всего к тебе' },
+    'dc.cr.friend.title': { en: 'worried about <em>someone else?</em>', ru: 'переживаешь <em>за кого-то?</em>' },
+    'dc.cr.friend.s1.t': { en: 'ask directly', ru: 'спроси прямо' },
+    'dc.cr.friend.s1.d': { en: '"are you thinking about ending your life?" asking doesn\'t put the idea in their head. it tells them they can talk.', ru: '«ты думаешь о том, чтобы покончить с собой?» этот вопрос не подаёт идею. он показывает, что об этом можно говорить.' },
+    'dc.cr.friend.s2.t': { en: 'listen, don\'t fix', ru: 'слушай, не чини' },
+    'dc.cr.friend.s2.d': { en: 'no lectures, no "others have it worse". let them finish. "that sounds unbearable" is enough.', ru: 'без нотаций и «другим ещё хуже». дай договорить. «звучит невыносимо» уже достаточно.' },
+    'dc.cr.friend.s3.t': { en: 'don\'t leave them alone', ru: 'не оставляй одного' },
+    'dc.cr.friend.s3.d': { en: 'if they\'re in danger now, stay with them, in person or on the phone, and move away anything they could hurt themselves with.', ru: 'если опасность прямо сейчас, будь рядом, лично или по телефону, и убери всё, чем можно себе навредить.' },
+    'dc.cr.friend.s4.t': { en: 'call together', ru: 'позвоните вместе' },
+    'dc.cr.friend.s4.d': { en: 'offer to sit with them while they call a line above, or call emergency services yourself if they can\'t stay safe.', ru: 'предложи посидеть рядом, пока человек звонит на линию выше, или сам вызови экстренную службу, если он не может быть в безопасности.' },
+    'dc.cr.friend.foot': { en: 'this is heavy to carry. the lines above are for you too.', ru: 'это тяжело нести. линии выше есть и для тебя тоже.' },
     'dc.cr.alert.body':    {
       en: '<p>please <strong>call your local emergency number now</strong>, <strong>112</strong> (most of europe), <strong>911</strong> (us / canada), <strong>999</strong> (uk / hong kong), <strong>000</strong> (australia), <strong>110 / 119</strong> (japan).</p>' +
           '<p>if you\'re not in physical danger but need a trained human to talk to, the lines below are <em>free, anonymous, and 24/7</em> in most countries.</p>',
@@ -2723,8 +2755,8 @@
       ru: 'О чём разговор' },
     'ps.ask.btn': { en: 'find someone to talk to',
       ru: 'найти, с кем поговорить' },
-    'ps.ask.fine': { en: 'text only · an ask stays open for 3 minutes · messages are erased after 3 days',
-      ru: 'только текст · просьба открыта 3 минуты · сообщения стираются через 3 дня' },
+    'ps.ask.fine': { en: 'text only · an ask stays open for 5 minutes · messages are erased after 3 days',
+      ru: 'только текст · просьба открыта 5 минут · сообщения стираются через 3 дня' },
     'ps.topic.just_talk': { en: 'just need to talk',
       ru: 'просто поговорить' },
     'ps.topic.lonely': { en: 'lonely',
@@ -2759,8 +2791,8 @@
       ru: '{n} мин назад' },
     'ps.wait.title': { en: 'looking for <em>someone…</em>',
       ru: 'ищем <em>кого-то…</em>' },
-    'ps.wait.text': { en: 'your ask is visible to everyone who can listen right now. if nobody is free in 3 minutes, it closes by itself.',
-      ru: 'твою просьбу видят все, кто сейчас может выслушать. если за 3 минуты никто не освободится, она закроется сама.' },
+    'ps.wait.text': { en: 'your ask is visible to everyone who can listen right now. if nobody is free in 5 minutes, it closes by itself.',
+      ru: 'твою просьбу видят все, кто сейчас может выслушать. если за 5 минут никто не освободится, она закроется сама.' },
     'ps.wait.cancel': { en: 'never mind',
       ru: 'не нужно' },
     'ps.aliases': { en: 'quiet maple|small river|paper boat|late lantern|soft rain|warm stone|night bird|slow cloud|old pine|morning tea|far lighthouse|grey kitten',
@@ -2927,8 +2959,8 @@
       ru: 'сидеть здесь не обязательно. читай ленту, пиши, гуляй по сайту, как только кто-то откликнется, мы перенесём тебя в комнату.' },
     'ps.expired.title': { en: 'no one was free <em>this time.</em>',
       ru: 'сейчас никто <em>не свободен.</em>' },
-    'ps.expired.text': { en: 'three minutes went by and nobody could answer. it says nothing about you, it\'s just a quiet hour. you can ask again right away.',
-      ru: 'прошло три минуты, и никто не смог откликнуться. это ничего не говорит о тебе, просто тихий час. можно попросить снова прямо сейчас.' },
+    'ps.expired.text': { en: 'five minutes went by and nobody could answer. it says nothing about you, it\'s just a quiet hour. you can ask again right away.',
+      ru: 'прошло пять минут, и никто не смог откликнуться. это ничего не говорит о тебе, просто тихий час. можно попросить снова прямо сейчас.' },
     'ps.expired.again': { en: 'ask again',
       ru: 'попросить снова' },
     'ps.expired.ai': { en: 'talk to the AI companion',
@@ -3052,6 +3084,7 @@
                                    ru: 'кто может выслушать сейчас' },
     'crisis.btn.keep.high':      { en: 'I\'m okay, post it anyway',
                                    ru: 'я в порядке, отправить' },
+    'crisis.btn.keep.send':      { en: 'I\'m okay, send it anyway', ru: 'я в порядке, всё равно отправить' },
     'crisis.btn.keep.soft':      { en: 'I\'m okay, post anyway',
                                    ru: 'я в порядке, отправить' },
     'crisis.foot':               { en: 'nothing you write is deleted by this message. it\'s here when you\'re ready.',
@@ -3183,6 +3216,28 @@
 
   mergeLanguagePack('uk', window.SH_I18N_UK);
 
+  /* The Ukrainian pack (~180 KB) is only written into the page for
+     people who picked Ukrainian (see the inline loader before this
+     script). Anyone switching to it later gets it fetched here once. */
+  var UK_SRC = (function () {
+    var me = document.currentScript && document.currentScript.src;
+    return me ? me.replace(/i18n\.js(\?.*)?$/, 'i18n.uk.js?v=27') : null;
+  })();
+  var ukLoading = null;
+  function ensureUk() {
+    if (window.SH_I18N_UK) return Promise.resolve();
+    if (ukLoading) return ukLoading;
+    ukLoading = new Promise(function (resolve) {
+      if (!UK_SRC) return resolve();
+      var s = document.createElement('script');
+      s.src = UK_SRC;
+      s.onload = function () { mergeLanguagePack('uk', window.SH_I18N_UK); resolve(); };
+      s.onerror = function () { ukLoading = null; resolve(); };
+      document.head.appendChild(s);
+    });
+    return ukLoading;
+  }
+
   /* ── Public API on window.SH_I18N ───────────────────────────── */
   var SH_I18N = {
     getLang: getLang,
@@ -3203,6 +3258,10 @@
 
   function setLang(lang) {
     if (lang !== 'en' && lang !== 'ru' && lang !== 'uk') return;
+    if (lang === 'uk' && !window.SH_I18N_UK) {
+      ensureUk().then(function () { if (window.SH_I18N_UK) setLang('uk'); });
+      return;
+    }
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
     document.documentElement.setAttribute('lang', lang);
     applyToRoot(document);
@@ -3397,6 +3456,11 @@
     document.documentElement.setAttribute('lang', lang);
     applyToRoot(document);
     injectToggle();
+    /* Ukrainian chosen but the pack didn't come with the page (blocked
+       storage at parse time, an old cached page): fetch it, then redo. */
+    if (lang === 'uk' && !window.SH_I18N_UK) {
+      ensureUk().then(function () { if (window.SH_I18N_UK) setLang('uk'); });
+    }
   }
 
   if (document.readyState === 'loading') {

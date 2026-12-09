@@ -568,7 +568,12 @@
             '<em>someone who listens</em>, available right now, free, no questions asked.');
 
       var btnPrimary = t('crisis.btn.see',  'see who can listen now');
-      var btnGhost   = severity === 'high'
+      /* In a chat (AI companion, private support) the message is sent,
+         not published: say so on the button. */
+      var isChat = /^(peer|ai-chat)/.test(String(opts.source || ''));
+      var btnGhost   = isChat
+        ? t('crisis.btn.keep.send', 'I\'m okay, send it anyway')
+        : severity === 'high'
         ? t('crisis.btn.keep.high', 'I\'m okay - keep writing')
         : t('crisis.btn.keep.soft', 'I\'m okay - keep writing');
       var foot = t('crisis.foot',

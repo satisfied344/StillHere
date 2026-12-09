@@ -3,7 +3,7 @@
 
    The page has four views and exactly one is visible:
      lobby   - ask for a conversation, or answer someone who's waiting
-     waiting - my ask is in the queue (3 minutes, with a countdown)
+     waiting - my ask is in the queue (5 minutes, with a countdown)
      expired - nobody was free in time
      chat    - the room
      ended   - the room is closed
@@ -141,7 +141,7 @@
   var heartbeatTimer = null, queueTimer = null, catchupTimer = null, typingTimer = null;
   var clockTimer = null;
   var deadline = 0;       /* local ms timestamp at which my ask runs out */
-  var waitTotal = 180000;
+  var waitTotal = 300000;
   var chatLive = false;   /* realtime channel for the room is joined */
   var lastTypingSent = 0;
   var baseTitle = document.title;
@@ -499,7 +499,7 @@
     chip.textContent = topicName(request.topic);
     chip.setAttribute('data-topic', request.topic);
     $('psWaiting').setAttribute('data-topic', request.topic);
-    waitTotal = Math.max(deadline - Date.now(), 180000);
+    waitTotal = Math.max(deadline - Date.now(), 300000);
     setView('waiting');
     leaveWaiting();
     /* Instant hand-off when someone answers; the heartbeat is the

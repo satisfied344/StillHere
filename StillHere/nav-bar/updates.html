@@ -83,14 +83,14 @@
   <link rel="stylesheet" href="../CSS/main-screen.css?v=9">
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../CSS/nav-menu.css">
-  <link rel="stylesheet" href="../CSS/motion.css?v=2">
+  <link rel="stylesheet" href="../CSS/motion.css?v=3">
   <link rel="stylesheet" href="../CSS/dark-theme.css">
   <link rel="stylesheet" href="../CSS/mobile.css?v=20260618n">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="../JS/supabase-config.js?v=2" defer></script>
   <script src="../JS/site-pings.js?v=2" defer></script>
-  <script src="../JS/i18n.uk.js?v=25" defer></script>
-  <script src="../JS/i18n.js?v=24" defer></script>
+  <script>try{if(localStorage.getItem("sh_lang")==="uk")document.write('<script src="../JS/i18n.uk.js?v=27" defer><\/script>')}catch(e){}</script>
+  <script src="../JS/i18n.js?v=26" defer></script>
   <script src="../JS/session.js?v=2" defer></script>
   <script src="../JS/peer-watch.js?v=1" defer></script>
   <script src="../JS/theme.js?v=4" defer></script>
@@ -624,7 +624,7 @@
       <div class="up-hero-stats" role="status" aria-label="Project status" data-i18n-attr-aria-label="aria.projstatus">
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.version">version</span>
-          <span class="up-stat-value"><em>v1.0.3</em> &middot; <span style="color:var(--ink-light);font-weight:400" data-i18n="up.stat.codename">held tight</span></span>
+          <span class="up-stat-value"><em>v1.1</em> &middot; <span style="color:var(--ink-light);font-weight:400" data-i18n="up.stat.codename">not alone</span></span>
         </div>
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.updated">last updated</span>
@@ -632,7 +632,7 @@
         </div>
         <div class="up-stat-row">
           <span class="up-stat-label" data-i18n="up.stat.commits">commits</span>
-          <span class="up-stat-value" style="color:var(--accent-3)"><span data-i18n="up.stat.commits.value">128 on main</span></span>
+          <span class="up-stat-value" style="color:var(--accent-3)"><span data-i18n="up.stat.commits.value">120+ on main</span></span>
         </div>
       </div>
     </section>
@@ -646,6 +646,30 @@
       </div>
 
       <div class="up-timeline">
+
+        <!-- December 9, 2026 - 1.1: private support, new ai companion, crisis page -->
+        <article class="up-entry up-entry--release">
+          <div class="up-entry-card sh-reveal">
+            <div class="up-entry-meta">
+              <span class="up-entry-date" data-i18n="up.e1209b.date">december 9, 2026 · v1.1</span>
+              <span class="up-tag up-tag--new" data-i18n="up.tag.new">new</span>
+              <span class="up-tag up-tag--ai" data-i18n="up.tag.ai">ai support</span>
+              <span class="up-tag up-tag--design" data-i18n="up.tag.design">design</span>
+              <span class="up-tag up-tag--security" data-i18n="up.tag.security">security</span>
+            </div>
+            <h3 class="up-entry-title" data-i18n="up.e1209b.title">1.1: you don't have to sit with it alone</h3>
+            <p class="up-entry-lede" data-i18n="up.e1209b.lede">
+              the biggest update yet. you can now talk privately with another person who's here too, the ai companion was rewritten from scratch, and the crisis page became something you can actually use in a hard moment.
+            </p>
+            <ul class="up-entry-list">
+              <li data-i18n="up.e1209b.li1"><strong>private support</strong>, ask for someone to talk to and a person who's around can pick it up. one-on-one, anonymous, no names and no links. your ask waits up to 5 minutes, either of you can leave at any moment, and you can report a chat if something feels wrong</li>
+              <li data-i18n="up.e1209b.li2"><strong>a new ai companion</strong>, rewritten to sound like a person who stays, not a pamphlet. it's honest that it's an ai, keeps its excitement for your good news, stays calm with the heavy stuff, and brings up crisis lines only when things are really serious</li>
+              <li data-i18n="up.e1209b.li3"><strong>crisis resources, redesigned</strong>, one big call button with the emergency number for where you are, the lines closest to you on top, a search that stays with you down the list, a breathing circle for a racing heart, and what to do if you're worried about someone else</li>
+              <li data-i18n="up.e1209b.li4"><strong>livelier, and lighter</strong>, pages now ease in softly as you scroll (off if your device asks for less motion). the ukrainian translation only loads for people who use it, so every page is about 50 kb lighter for everyone else</li>
+              <li data-i18n="up.e1209b.li5"><strong>quiet fixes</strong>, two people answering the same ask at once could end up in two chats, guest accounts for private support can no longer post to the feed, and the gentle check before a chat message now says "send it anyway" instead of "post it anyway"</li>
+            </ul>
+          </div>
+        </article>
 
         <!-- December 9, 2026: translate posts, at-risk reports, terms v1.1 -->
         <article class="up-entry">

@@ -83,18 +83,19 @@
   <link rel="stylesheet" href="../../CSS/main-screen.css?v=9">
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../CSS/nav-menu.css">
-  <link rel="stylesheet" href="../../CSS/motion.css?v=2">
+  <link rel="stylesheet" href="../../CSS/motion.css?v=3">
   <link rel="stylesheet" href="../../CSS/dark-theme.css">
   <link rel="stylesheet" href="../../CSS/mobile.css?v=20260618n">
-  <link rel="stylesheet" href="../../CSS/docs.css?v=5">
+  <link rel="stylesheet" href="../../CSS/docs.css?v=6">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="../../JS/supabase-config.js?v=2" defer></script>
   <script src="../../JS/site-pings.js?v=2" defer></script>
-  <script src="../../JS/i18n.uk.js?v=25" defer></script>
-  <script src="../../JS/i18n.js?v=24" defer></script>
+  <script>try{if(localStorage.getItem("sh_lang")==="uk")document.write('<script src="../../JS/i18n.uk.js?v=27" defer><\/script>')}catch(e){}</script>
+  <script src="../../JS/i18n.js?v=26" defer></script>
   <script src="../../JS/session.js?v=2" defer></script>
   <script src="../../JS/peer-watch.js?v=1" defer></script>
   <script src="../../JS/theme.js?v=4" defer></script>
+  <script src="../../JS/reveal.js?v=1" defer></script>
   <script src="../../JS/mobile-nav.js?v=20260607f" defer></script>
   <script src="../../JS/pwa-register.js?v=2" defer></script>
 </head>
@@ -129,7 +130,7 @@
     </div>
   </nav>
 
-  <main class="doc-page">
+  <main class="doc-page cr-page">
 
     <section class="doc-hero">
       <div class="doc-hero-left">
@@ -142,18 +143,28 @@
         </p>
       </div>
       <div class="doc-meta">
-        <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.cr.meta.updated">updated</span><span class="doc-meta-value" data-i18n="dc.meta.may2026">may 2026</span></div>
+        <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.cr.meta.updated">updated</span><span class="doc-meta-value" data-i18n="dc.meta.dec2026">december 2026</span></div>
         <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.cr.meta.free">free</span><span class="doc-meta-value" data-i18n="dc.cr.meta.free.val">all of them</span></div>
         <div class="doc-meta-row"><span class="doc-meta-label">24/7</span><span class="doc-meta-value" data-i18n="dc.cr.meta.247.val">most of them</span></div>
       </div>
     </section>
 
-    <div class="doc-alert">
-      <div class="doc-alert-head">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
-        <span data-i18n="dc.cr.alert.head">if you are in immediate danger</span>
-      </div>
-      <div class="doc-prose" data-i18n="dc.cr.alert.body">
+    <!-- "Right now": the one thing to do if someone is in danger, with
+         the emergency number for where the visitor seems to be. -->
+    <section class="cr-now-row" aria-label="Emergency help">
+      <div class="cr-now">
+        <span class="cr-now-eyebrow" data-i18n="dc.cr.now.eyebrow">right now</span>
+        <h2 class="cr-now-title" data-i18n="dc.cr.now.title">in danger <em>right now?</em></h2>
+        <p class="cr-now-text" data-i18n="dc.cr.now.text">call emergency services. you won't be bothering anyone, this is exactly what they're for.</p>
+        <div class="cr-now-actions">
+          <a class="cr-call" id="crCall" href="tel:112">
+            <span class="cr-call-icon"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg></span>
+            <span class="cr-call-label"><span data-i18n="dc.cr.now.call">call</span> <strong id="crCallNum">112</strong></span>
+          </a>
+          <a class="cr-talk" id="crTalk" href="#europe" data-i18n="dc.cr.now.talk">talk to a crisis line</a>
+        </div>
+        <p class="cr-now-where" id="crWhere" data-i18n="dc.cr.now.where.generic">112 works from a mobile phone in most of the world. other numbers are just below.</p>
+        <div class="doc-prose cr-now-numbers" data-i18n="dc.cr.alert.body">
         <p>
           please <strong>call your local emergency number now</strong> -
           <strong>112</strong> (most of europe), <strong>911</strong> (us / canada),
@@ -162,12 +173,30 @@
         </p>
         <p>if you're not in physical danger but need a trained human to talk to, the lines below are <em>free, anonymous, and 24/7</em> in most countries.</p>
       </div>
+      </div>
+
+      <div class="cr-breathe" id="crBreathe">
+        <div class="cr-breathe-head">
+          <span class="cr-breathe-title" data-i18n="dc.cr.br.title">if your heart is racing</span>
+          <p class="cr-breathe-text" data-i18n="dc.cr.br.text">follow the circle for a minute. nothing to fix, just breathing.</p>
+        </div>
+        <button type="button" class="cr-breathe-circle" id="crBreatheBtn" aria-pressed="false">
+          <span class="cr-breathe-ring" aria-hidden="true"></span>
+          <span class="cr-breathe-word" id="crBreatheWord" data-i18n="dc.cr.br.start" aria-live="polite">start</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="cr-near" id="crNear" hidden>
+      <div class="cr-near-label"><span class="cr-near-dot" aria-hidden="true"></span><span data-i18n="dc.cr.near">closest to you</span></div>
+      <div class="cr-near-slot" id="crNearSlot"></div>
     </div>
 
     <!-- Live filter: type a country / city / line and only matching
          helplines stay. So nobody has to scroll a wall of countries in a
          hard moment. -->
-    <div class="cr-find">
+    <div class="cr-list">
+    <!-- search field stays pinned while scrolling the list of countries -->
       <label class="cr-find-label" for="crSearch" data-i18n="dc.cr.find.label">find help where you are</label>
       <div class="cr-find-box">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
@@ -178,7 +207,6 @@
       </div>
       <a class="cr-find-link" href="https://findahelpline.com" target="_blank" rel="noopener" data-i18n="dc.cr.find.link">or let findahelpline.com detect a line for your exact location →</a>
       <p class="cr-find-empty" id="crNoResults" hidden data-i18n="dc.cr.find.none">no match in this list - findahelpline.com (above) will find a current line for your country.</p>
-    </div>
 
     <nav class="doc-toc" aria-label="Table of contents">
       <div class="doc-toc-head" data-i18n="dc.cr.toc.head">jump to</div>
@@ -520,6 +548,19 @@
       </div>
     </section>
 
+    </div>
+
+    <section class="cr-friend" id="friend">
+      <h2 class="cr-friend-title" data-i18n="dc.cr.friend.title">worried about <em>someone else?</em></h2>
+      <ol class="cr-steps">
+        <li class="cr-step"><span class="cr-step-n">1</span><div><h3 data-i18n="dc.cr.friend.s1.t">ask directly</h3><p data-i18n="dc.cr.friend.s1.d">"are you thinking about ending your life?" asking doesn't put the idea in their head. it tells them they can talk.</p></div></li>
+        <li class="cr-step"><span class="cr-step-n">2</span><div><h3 data-i18n="dc.cr.friend.s2.t">listen, don't fix</h3><p data-i18n="dc.cr.friend.s2.d">no lectures, no "others have it worse". let them finish. "that sounds unbearable" is enough.</p></div></li>
+        <li class="cr-step"><span class="cr-step-n">3</span><div><h3 data-i18n="dc.cr.friend.s3.t">don't leave them alone</h3><p data-i18n="dc.cr.friend.s3.d">if they're in danger now, stay with them, in person or on the phone, and move away anything they could hurt themselves with.</p></div></li>
+        <li class="cr-step"><span class="cr-step-n">4</span><div><h3 data-i18n="dc.cr.friend.s4.t">call together</h3><p data-i18n="dc.cr.friend.s4.d">offer to sit with them while they call a line above, or call emergency services yourself if they can't stay safe.</p></div></li>
+      </ol>
+      <p class="cr-friend-foot" data-i18n="dc.cr.friend.foot">this is heavy to carry. the lines above are for you too.</p>
+    </section>
+
     <div class="doc-note" data-i18n="dc.cr.note">
       <strong data-i18n-marker="cr-note">note</strong> these numbers are checked carefully but can change. if a line
       doesn't work, please use <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>
@@ -700,9 +741,121 @@
           }
         });
         if (toc) toc.style.display = q ? 'none' : '';
+        var nearBox = document.getElementById('crNear');
+        if (nearBox && nearBox.querySelector('.doc-resource')) nearBox.hidden = !!q;
         if (noRes) noRes.hidden = !(q && !anyVisible);
       }
       input.addEventListener('input', apply);
+    })();
+  </script>
+
+  <script>
+    /* ── Crisis page: where the visitor seems to be ─────────────────
+       Time zone first (it follows the device's location), then the
+       browser's language region. Nothing is sent anywhere. */
+    (function () {
+      var TZ = {
+        'Europe/London':'uk','Europe/Berlin':'de','Europe/Paris':'fr','Europe/Madrid':'es','Europe/Rome':'it',
+        'Europe/Warsaw':'pl','Europe/Kiev':'ua','Europe/Kyiv':'ua','Europe/Uzhgorod':'ua','Europe/Zaporozhye':'ua',
+        'Europe/Moscow':'ru','Europe/Kaliningrad':'ru','Europe/Samara':'ru','Europe/Volgograd':'ru','Europe/Saratov':'ru',
+        'Europe/Ulyanovsk':'ru','Europe/Astrakhan':'ru','Europe/Kirov':'ru','Asia/Yekaterinburg':'ru','Asia/Omsk':'ru',
+        'Asia/Novosibirsk':'ru','Asia/Barnaul':'ru','Asia/Tomsk':'ru','Asia/Novokuznetsk':'ru','Asia/Krasnoyarsk':'ru',
+        'Asia/Irkutsk':'ru','Asia/Chita':'ru','Asia/Yakutsk':'ru','Asia/Vladivostok':'ru','Asia/Sakhalin':'ru',
+        'Asia/Magadan':'ru','Asia/Kamchatka':'ru','Europe/Minsk':'by','Asia/Almaty':'kz','Asia/Qostanay':'kz',
+        'Asia/Aqtobe':'kz','Asia/Aqtau':'kz','Asia/Atyrau':'kz','Asia/Oral':'kz','Asia/Qyzylorda':'kz',
+        'America/Toronto':'ca','America/Vancouver':'ca','America/Edmonton':'ca','America/Winnipeg':'ca',
+        'America/Halifax':'ca','America/St_Johns':'ca','America/Regina':'ca','America/Montreal':'ca',
+        'America/Mexico_City':'mx','America/Monterrey':'mx','America/Tijuana':'mx','America/Cancun':'mx',
+        'America/Merida':'mx','America/Chihuahua':'mx','America/Hermosillo':'mx','America/Mazatlan':'mx',
+        'Asia/Tokyo':'jp','Asia/Seoul':'kr','Asia/Shanghai':'cn','Asia/Urumqi':'cn','Asia/Kolkata':'in','Asia/Calcutta':'in',
+        'Pacific/Auckland':'nz','America/Sao_Paulo':'br','America/Recife':'br','America/Fortaleza':'br',
+        'America/Manaus':'br','America/Bahia':'br','America/Belem':'br','America/Bogota':'co','America/Santiago':'cl',
+        'Asia/Jerusalem':'il','Asia/Tel_Aviv':'il','Asia/Dubai':'ae','Africa/Johannesburg':'za','Africa/Nairobi':'ke',
+        'Asia/Hong_Kong':'hk'
+      };
+      var LANG_REGION = { gb:'uk', ua:'ua', us:'us', ca:'ca', de:'de', at:'eu', fr:'fr', es:'es', it:'it', pl:'pl',
+        ru:'ru', by:'by', kz:'kz', mx:'mx', jp:'jp', kr:'kr', cn:'cn', in:'in', au:'au', nz:'nz', br:'br', ar:'ar',
+        co:'co', cl:'cl', il:'il', ae:'ae', za:'za', ke:'ke', hk:'hk' };
+      /* Emergency numbers (ambulance / general) for the places we list. */
+      var SOS = { us:'911', ca:'911', mx:'911', uk:'999', hk:'999', ae:'999', au:'000', nz:'111', jp:'119', kr:'119',
+        cn:'120', br:'192', ar:'107', co:'123', cl:'131', il:'101', by:'103' };
+
+      function detect() {
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+        if (TZ[tz]) return TZ[tz];
+        if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Adak|Juneau|Sitka|Nome|Menominee)/.test(tz) || tz === 'Pacific/Honolulu') return 'us';
+        if (/^Australia\//.test(tz)) return 'au';
+        if (/^America\/Argentina\//.test(tz) || tz === 'America/Buenos_Aires') return 'ar';
+        var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < langs.length; i++) {
+          var m = String(langs[i]).toLowerCase().match(/^[a-z]{2,3}-([a-z]{2})$/);
+          if (m && LANG_REGION[m[1]]) return LANG_REGION[m[1]];
+        }
+        if (/^Europe\//.test(tz)) return 'eu';
+        return null;
+      }
+
+      var cc = detect();
+      var cards = {};
+      Array.prototype.forEach.call(document.querySelectorAll('.doc-resource'), function (card) {
+        var c = card.querySelector('[data-i18n^="dc.cr.country."]');
+        if (c) cards[c.getAttribute('data-i18n').slice('dc.cr.country.'.length)] = card;
+      });
+
+      /* Call button: the local number if we know it. */
+      var num = (cc && SOS[cc]) || '112';
+      var call = document.getElementById('crCall');
+      var callNum = document.getElementById('crCallNum');
+      if (call && callNum) { call.href = 'tel:' + num; callNum.textContent = num; }
+      var where = document.getElementById('crWhere');
+      if (where && cc && cc !== 'eu') where.setAttribute('data-i18n', 'dc.cr.now.where');
+
+      /* Closest lines on top, and "talk to a crisis line" jumps there. */
+      var near = cc && (cards[cc] || (cc === 'hk' ? null : null));
+      if (!near && cc === 'eu') near = cards.eu;
+      var talk = document.getElementById('crTalk');
+      if (near) {
+        var slot = document.getElementById('crNearSlot');
+        var clone = near.cloneNode(true);
+        clone.classList.add('doc-resource--near');
+        slot.appendChild(clone);
+        document.getElementById('crNear').hidden = false;
+        if (talk) talk.setAttribute('href', '#crNear');
+      }
+
+      if (window.SH_I18N && window.SH_I18N.apply && where) window.SH_I18N.apply(where.parentNode);
+    })();
+
+    /* ── Breathing circle: in 4 s, out 6 s ─────────────────────────── */
+    (function () {
+      var btn = document.getElementById('crBreatheBtn');
+      var word = document.getElementById('crBreatheWord');
+      var box = document.getElementById('crBreathe');
+      if (!btn || !word || !box) return;
+      var timer = null, phase = 'out';
+      function t(k, fb) { var v = window.SH_I18N && window.SH_I18N.t(k); return (v && v !== k) ? v : fb; }
+      function step() {
+        phase = phase === 'in' ? 'out' : 'in';
+        box.setAttribute('data-phase', phase);
+        word.removeAttribute('data-i18n');
+        word.textContent = phase === 'in' ? t('dc.cr.br.in', 'breathe in') : t('dc.cr.br.out', 'breathe out');
+        timer = setTimeout(step, phase === 'in' ? 4000 : 6000);
+      }
+      function stop() {
+        clearTimeout(timer); timer = null; phase = 'out';
+        box.removeAttribute('data-phase'); box.classList.remove('is-running');
+        btn.setAttribute('aria-pressed', 'false');
+        word.setAttribute('data-i18n', 'dc.cr.br.start');
+        word.textContent = t('dc.cr.br.start', 'start');
+      }
+      btn.addEventListener('click', function () {
+        if (timer) { stop(); return; }
+        box.classList.add('is-running');
+        btn.setAttribute('aria-pressed', 'true');
+        step();
+      });
+      document.addEventListener('visibilitychange', function () { if (document.hidden && timer) stop(); });
     })();
   </script>
   <script src="../../JS/burger-extras.js?v=6" defer></script>
