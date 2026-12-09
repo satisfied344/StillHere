@@ -319,14 +319,105 @@
     return false;
   }
 
-  /* AI fallback was previously used when the local regex returned
-     "none" but the text contained distress markers - it added 1
-     OpenRouter call per submit. We replaced it with an EXPANDED
-     local regex (see EXTRA_HIGH_PATTERNS + EXTRA_SOFT_PATTERNS
-     below) that catches the previously-AI-only cases. Kept as a
-     no-op so callers don't need a code change. */
-  function aiCheck(/* text, source */) {
-    return Promise.resolve('none');
+  /* ── AI second pass (supabase/functions/crisis-check) ──────────
+     The regex only knows Russian, Ukrainian and English, and only
+     phrases someone thought of. A small model reads everything else:
+     other languages, slang, metaphors, goodbye notes.
+       • posts: always (they stay up and are read by many);
+       • comments / replies: when there is a distress hint or the
+         text is in a language the regex does not cover;
+       • ai-chat / private support: never (they have their own care
+         path, and every message would pay the latency).
+     ALWAYS fails open: timeout, network, missing function → 'none'.
+     It never blocks; at most it shows the same care modal. */
+  var AI_ALWAYS  = { post: 1, letter: 1 };
+  var AI_ON_HINT = { comment: 1, reply: 1 };
+  var AI_TIMEOUT_MS = 6000;
+  var AI_MAX_CHARS  = 3000;      // the function refuses longer input
+
+  /* Other languages' distress stems (substring pre-filter only). */
+  var EXTRA_HINTS = [
+    'suicid', 'suicíd', 'intihar', 'selbstmord', 'sterben', 'umbringen',
+    'morir', 'muerte', 'matarme', 'mourir', 'me tuer', 'morrer', 'me matar',
+    'morire', 'uccidermi', 'ölmek', 'öldür', 'kendimi', 'umrzeć', 'zabić się',
+    'no puedo más', 'je n\'en peux plus', 'ich kann nicht mehr'
+  ];
+
+  /* Text written mostly outside Latin / Cyrillic (Arabic, Hebrew,
+     Persian, Hindi, CJK, …): the regex cannot read it at all. */
+  function outsideRegexScripts(text) {
+    var letters = String(text).match(/\p{L}/gu);
+    if (!letters || !letters.length) return false;
+    var other = 0;
+    for (var i = 0; i < letters.length; i++) {
+      if (!/[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(letters[i])) other++;
+    }
+    return other / letters.length > 0.3;
+  }
+
+  function hasExtraHint(text) {
+    var lower = String(text).toLowerCase();
+    for (var i = 0; i < EXTRA_HINTS.length; i++) {
+      if (lower.indexOf(EXTRA_HINTS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function wantsAi(text, source) {
+    var base = String(source || '').split(':')[0];
+    if (!text || String(text).trim().length < 12) return false;
+    if (AI_ALWAYS[base]) return true;
+    if (AI_ON_HINT[base]) {
+      return deservesAiCheck(text) || hasExtraHint(text) || outsideRegexScripts(text);
+    }
+    return false;
+  }
+
+  /* Keep the start and the end: a farewell is often the last line. */
+  function clip(text) {
+    var t = String(text).trim();
+    if (t.length <= AI_MAX_CHARS) return t;
+    var half = Math.floor((AI_MAX_CHARS - 5) / 2);
+    return t.slice(0, half) + '\n…\n' + t.slice(t.length - half);
+  }
+
+  async function sessionToken() {
+    try {
+      var c = window.__shSharedSupabase;
+      if (!c || !c.auth) return null;
+      var r = await c.auth.getSession();
+      return (r && r.data && r.data.session && r.data.session.access_token) || null;
+    } catch (_) { return null; }
+  }
+
+  async function aiCheck(text, source) {
+    try {
+      if (!window.SH_SUPABASE_URL || !window.SH_SUPABASE_KEY) return 'none';
+      if (!window.fetch) return 'none';
+      var headers = { 'Content-Type': 'application/json', 'apikey': window.SH_SUPABASE_KEY };
+      var tok = await sessionToken();
+      if (tok) headers.Authorization = 'Bearer ' + tok;   // per-user rate limit
+
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, AI_TIMEOUT_MS) : null;
+      var res;
+      try {
+        res = await fetch(window.SH_SUPABASE_URL + '/functions/v1/crisis-check', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ text: clip(text), source: source || '' }),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+      if (!res || !res.ok) return 'none';
+      var data = await res.json();
+      var risk = data && data.risk;
+      return (risk === 'high' || risk === 'soft') ? risk : 'none';
+    } catch (_) {
+      return 'none';
+    }
   }
 
   /* ────────────────────────────────────────────────────────────────
@@ -582,9 +673,9 @@
         return shouldProceed(d.severity, r);
       }
 
-      // Regex was clean. If the text plausibly carries distress, ask
-      // the AI fallback (slang / obfuscation / metaphor / goodbye notes).
-      if (deservesAiCheck(text)) {
+      // Regex was clean. Ask the model when it can add something
+      // (see wantsAi: other languages, slang, metaphor, goodbye notes).
+      if (wantsAi(text, source)) {
         try {
           var aiVerdict = await aiCheck(text, source);
           if (aiVerdict === 'high' || aiVerdict === 'soft') {

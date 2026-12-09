@@ -90,8 +90,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="../../JS/supabase-config.js?v=2" defer></script>
   <script src="../../JS/site-pings.js?v=2" defer></script>
-  <script src="../../JS/i18n.uk.js?v=22" defer></script>
-  <script src="../../JS/i18n.js?v=21" defer></script>
+  <script src="../../JS/i18n.uk.js?v=25" defer></script>
+  <script src="../../JS/i18n.js?v=24" defer></script>
   <script src="../../JS/session.js?v=2" defer></script>
   <script src="../../JS/peer-watch.js?v=1" defer></script>
   <script src="../../JS/theme.js?v=4" defer></script>
@@ -142,8 +142,8 @@
         </p>
       </div>
       <div class="doc-meta">
-        <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.meta.version">version</span><span class="doc-meta-value">1.0</span></div>
-        <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.meta.revised">revised</span><span class="doc-meta-value" data-i18n="dc.meta.may2026">may 2026</span></div>
+        <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.meta.version">version</span><span class="doc-meta-value">1.1</span></div>
+        <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.meta.revised">revised</span><span class="doc-meta-value" data-i18n="dc.meta.dec2026">december 2026</span></div>
         <div class="doc-meta-row"><span class="doc-meta-label" data-i18n="dc.meta.read">read time</span><span class="doc-meta-value">~6 min</span></div>
       </div>
     </section>
@@ -268,27 +268,15 @@
     <section class="doc-section" id="third">
       <div class="doc-section-head"><span class="doc-section-eyebrow">06</span><h2 class="doc-section-title" data-i18n="dc.pp.s6.title">third parties</h2></div>
       <div class="doc-prose" data-i18n="dc.pp.s6.body">
-        <p>StillHere can't run on nothing. it relies on three vendors:</p>
-        <ul>
-          <li><strong>Supabase</strong>, our database &amp; authentication backend (where your handle, password hash, posts, comments live). they process this data on our behalf.</li>
-          <li><strong>An AI gateway</strong>, proxies ai chat requests with zero data retention. they see only your message text, not who you are.</li>
-          <li><strong>Vercel</strong>, hosts the website itself and provides <em>Speed Insights</em> + <em>Web Analytics</em> (anonymous page-view counts and Core Web Vitals). their servers log standard request data for a few days; both analytics tools are described in section 02.</li>
-        </ul>
-        <p>that's the full list. <em>nothing else</em>. no behavioural analytics vendor, no error-tracking saas, no email service, no advertising network.</p>
-      </div>
+          <p>StillHere can't run on nothing. it relies on three vendors:</p><ul><li><strong>Supabase</strong>, our database &amp; authentication backend (where your handle, password hash, posts, comments live). they process this data on our behalf.</li><li><strong>An AI gateway</strong>, proxies ai chat requests and the automated checks on posts and comments (moderation and signs of crisis), with zero data retention. they see only the text being checked, not who you are.</li><li><strong>Vercel</strong>, hosts the website itself and provides <em>Speed Insights</em> + <em>Web Analytics</em> (anonymous page-view counts and Core Web Vitals). their servers log standard request data for a few days; both analytics tools are described in section 02.</li></ul><p>that's the full list. <em>nothing else</em>. no behavioural analytics vendor, no error-tracking saas, no email service, no advertising network.</p>
+        </div>
     </section>
 
     <section class="doc-section" id="retention">
       <div class="doc-section-head"><span class="doc-section-eyebrow">07</span><h2 class="doc-section-title" data-i18n="dc.pp.s7.title">data retention</h2></div>
       <div class="doc-prose" data-i18n="dc.pp.s7.body">
-        <p>simple rules:</p>
-        <ul>
-          <li>your account and content stay <strong>until you delete them</strong>. there's no automatic expiry.</li>
-          <li>deleted posts and comments are removed from the database within a few minutes (no soft-delete, no shadow copy).</li>
-          <li>when you delete your account, your profile row is anonymized; your posts become "anonymous". if you also click "delete all my posts" first, they're gone entirely.</li>
-          <li>web-server access logs are kept by our host for a few days for security, then purged.</li>
-        </ul>
-      </div>
+          <p>simple rules:</p><ul><li>your account and content stay <strong>until you delete them</strong>. there's no automatic expiry.</li><li>deleted posts and comments are removed from the database within a few minutes (no soft-delete, no shadow copy).</li><li>when you delete your account, your profile row is anonymized; your posts become "anonymous". if you also click "delete all my posts" first, they're gone entirely.</li><li>web-server access logs are kept by our host for a few days for security, then purged.</li><li><strong>private support</strong>: messages in a room are deleted 3 days after the room ends. to stop abuse, the IP addresses of both people are stored with the room for as long as it is kept. a reported room is kept 30 days so a moderator can read it. guest sign-ins for private support are removed after 30 days.</li></ul>
+        </div>
     </section>
 
     <section class="doc-section" id="rights">

@@ -527,23 +527,8 @@
     return {
       functionUrl: cfg.functionUrl || (baseUrl + '/functions/v1/ai-chat'),
       anonKey:     window.SH_SUPABASE_KEY || '',
-      model:       cfg.model    || 'openai/gpt-5.4-mini',
-      systemPrompt: cfg.systemPrompt || 'You are a calm, listening companion.'
+      model:       cfg.model    || 'anthropic/claude-sonnet-5.5'
     };
-  }
-
-  /* Compose the system prompt with active toggles.
-     All three prompts live in JS/ai-chat-config.js - edit them there. */
-  function buildSystemPrompt() {
-    var cfg   = window.SH_AI_CONFIG || {};
-    var parts = [cfg.systemPrompt || ''];
-    if (toolState.noAdvice && cfg.noAdvicePrompt) {
-      parts.push(cfg.noAdvicePrompt);
-    }
-    if (toolState.mood && cfg.moodPrompt) {
-      parts.push(cfg.moodPrompt.replace(/\{mood\}/g, toolState.mood));
-    }
-    return parts.filter(Boolean).join('\n\n');
   }
 
   async function getAuthToken() {
@@ -567,7 +552,10 @@
 
     var payload = {
       model: cfg.model,
-      system: buildSystemPrompt(),
+      /* The system prompt lives on the server (supabase/functions/ai-chat/prompt.ts);
+         we only tell it which modes are on. */
+      noAdvice: !!toolState.noAdvice,
+      mood: toolState.mood || '',
       messages: messages.map(function (m) {
         return { role: m.role, content: m.content };
       })

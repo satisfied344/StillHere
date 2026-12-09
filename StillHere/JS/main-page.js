@@ -400,31 +400,14 @@ document.addEventListener('click', async function (e) {
 
   var pid = rbtn.getAttribute('data-action-report');
   if (!pid) { showMainToast('Cannot report - post id missing.'); return; }
-  if (!window.SH_MOD || !window.SH_MOD.report) {
+  if (!window.SH_MOD || !window.SH_MOD.reportFlow) {
     showMainToast('Cannot report - moderation API not loaded.');
     return;
   }
 
-  showMainToast('Sending report…');
-  try {
-    var res = await window.SH_MOD.report('post', pid, null);
-
-    if (!res || res.ok === false) {
-      var err = (res && res.error) || 'unknown';
-      if (err === 'already_reported') showMainToast('You already reported this.');
-      else                            showMainToast('Could not send report - ' + err);
-      return;
-    }
-    var msg = 'Thanks - report counted (weight ' + (res.weight_added || 1) + ').';
-    if (res.new_state === 'ai_reviewing')   msg = 'Thanks - flagged for AI review.';
-    if (res.new_state === 'hidden')         msg = 'Thanks - hidden pending review.';
-    if (res.new_state === 'shadow')         msg = 'Thanks - downranked while we look.';
-    if (res.new_state === 'pending_manual') msg = 'Thanks - sent to manual review.';
-    showMainToast(msg);
-  } catch (ex) {
-    console.error('[main-report] exception:', ex);
-    showMainToast('Report failed: ' + (ex && ex.message ? ex.message : 'unknown'));
-  }
+  /* Asks why first ("someone may be at risk" vs "breaks the rules"),
+     then submits and shows a localized toast. */
+  await window.SH_MOD.reportFlow('post', pid, showMainToast);
 });
 
 /* ─────────────────────────────────────────────

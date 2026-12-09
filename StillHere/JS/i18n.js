@@ -347,7 +347,7 @@
     'up.stat.version':     { en: 'version',          ru: 'версия' },
     'up.stat.codename':    { en: 'held tight',       ru: 'держим крепко' },
     'up.stat.updated':     { en: 'last updated',     ru: 'обновлено' },
-    'up.stat.updated.value':{ en: 'june 18, 2026',   ru: '18 июня 2026' },
+    'up.stat.updated.value':{ en: 'december 9, 2026', ru: '9 декабря 2026' },
     'up.stat.commits':     { en: 'commits',          ru: 'изменений' },
     'up.stat.commits.value':{ en: '128 on main',     ru: '128 в main' },
 
@@ -364,6 +364,13 @@
     'up.tag.perf':         { en: 'performance',      ru: 'производительность' },
 
     /* Entry: June 18, 2026 - 1.0.3: likes that stick + phone smoothness */
+    'up.e1209.date': { en: 'december 9, 2026', ru: '9 декабря 2026' },
+    'up.e1209.title': { en: 'read any post in your language, and a gentler way to say "i\'m worried about them"', ru: 'читай любой пост на своём языке, и бережный способ сказать «я за него переживаю»' },
+    'up.e1209.lede': { en: 'posts here come in many languages now, so you can translate one with a tap. and when a post sounds like someone may be in danger, reporting it no longer hides it: it sends them a quiet note with crisis lines instead.', ru: 'посты здесь теперь на многих языках, и любой можно перевести в одно касание. а если пост звучит так, будто человеку может грозить опасность, жалоба больше не скрывает его: вместо этого автор получает тихое сообщение с линиями помощи.' },
+    'up.e1209.li1': { en: '<strong>translate a post</strong>, a small button under every post. english by default, or pick from eight common languages. it\'s a machine translation, so it says so right under the text', ru: '<strong>перевод поста</strong>, маленькая кнопка под каждым постом. по умолчанию на английский, или выбери один из восьми популярных языков. это машинный перевод, и под текстом так и написано' },
+    'up.e1209.li2': { en: '<strong>"someone may be at risk"</strong>, reporting now asks what\'s wrong. this kind of report never hides or downranks a post, the author gets a private note with crisis lines', ru: '<strong>«человеку может грозить опасность»</strong>, жалоба теперь спрашивает, что не так. такая жалоба никогда не скрывает и не понижает пост, автор получает личное сообщение с линиями помощи' },
+    'up.e1209.li3': { en: '<strong>crisis care in more languages</strong>, the gentle "before you post" check used to understand only english, russian and ukrainian. it now reads any language', ru: '<strong>забота в кризис на большем числе языков</strong>, мягкая проверка «перед публикацией» раньше понимала только английский, русский и украинский. теперь она читает любой язык' },
+    'up.e1209.li4': { en: '<strong>terms, guidelines and privacy, v1.1</strong>, said more plainly: nobody watches posts in real time, we can\'t send help, and there\'s no promised response time for reports. please don\'t rely on this site in an emergency', ru: '<strong>условия, правила и приватность, v1.1</strong>, сказано прямее: посты никто не читает в реальном времени, мы не можем прислать помощь, и у жалоб нет обещанного срока ответа. пожалуйста, не полагайся на этот сайт в экстренной ситуации' },
     'up.e0618.date':       { en: 'june 18, 2026',    ru: '18 июня 2026' },
     'up.e0618.title':      { en: 'your likes finally stay, and phones breathe easier',
                              ru: 'лайки наконец остаются, а телефонам легче дышать' },
@@ -810,6 +817,26 @@
     'comment.edit.cancel': { en: 'cancel',                             ru: 'отмена' },
     'sticker.btn':         { en: 'sticker',                            ru: 'стикер' },
     'sticker.empty':       { en: 'No stickers yet.',                   ru: 'Стикеров пока нет.' },
+
+    /* report flow + care notification (JS/moderation.js, JS/notifications.js) */
+    'rep.title': { en: 'what’s wrong with this post?', ru: 'что не так с этим постом?' },
+    'rep.title.comment': { en: 'what’s wrong with this reply?', ru: 'что не так с этим ответом?' },
+    'rep.sub': { en: 'reports are anonymous. the author never sees who sent one.', ru: 'жалобы анонимны. автор никогда не узнает, кто её отправил.' },
+    'rep.risk.t': { en: 'someone may be at risk', ru: 'человеку может грозить опасность' },
+    'rep.risk.d': { en: 'they talk about ending their life or hurting themselves. the post stays up; the author gets a quiet note with crisis lines.', ru: 'человек пишет о том, чтобы уйти из жизни или навредить себе. пост останется, а автор получит тихое сообщение с линиями помощи.' },
+    'rep.rules.t': { en: 'it breaks the rules', ru: 'нарушает правила' },
+    'rep.rules.d': { en: 'harassment, hate, spam, personal info, or encouraging self-harm.', ru: 'травля, ненависть, спам, личные данные или призывы к самоповреждению.' },
+    'rep.cancel': { en: 'cancel', ru: 'отмена' },
+    'rep.help': { en: 'in immediate danger? ', ru: 'опасность прямо сейчас? ' },
+    'rep.help.link': { en: 'crisis lines', ru: 'линии помощи' },
+    'rep.sending': { en: 'Sending…', ru: 'Отправляем…' },
+    'rep.already': { en: 'You’ve already reported this. Thank you.', ru: 'Жалоба уже отправлена. Спасибо.' },
+    'rep.err.generic': { en: 'Couldn’t send the report. Please try again.', ru: 'Не получилось отправить жалобу. Попробуй ещё раз.' },
+    'rep.ok.atrisk': { en: 'Thank you for caring. The post stays up, and its author gets a quiet note with crisis lines.', ru: 'Спасибо за заботу. Пост останется, а автор получит тихое сообщение с линиями помощи.' },
+    'rep.ok.hidden': { en: 'Thank you. It’s set aside until we look at it.', ru: 'Спасибо. Пока мы не посмотрим, это скрыто.' },
+    'rep.ok': { en: 'Thank you. We’ll take a look.', ru: 'Спасибо. Мы посмотрим.' },
+    'nt.type.care': { en: 'is thinking of you', ru: 'думает о тебе' },
+    'nt.care.preview': { en: 'someone here read your words and was worried about you. if things feel heavy, free 24/7 lines are one tap away.', ru: 'кто-то здесь прочитал твои слова и переживает за тебя. если сейчас тяжело, бесплатные линии помощи 24/7 в одном касании.' },
 
     /* translate post (JS/post-translate.js) */
     'post.tr.btn':         { en: 'Translate',                          ru: 'Перевести' },
@@ -1412,6 +1439,7 @@
     'dc.meta.revised':     { en: 'revised',                           ru: 'обновлено' },
     'dc.meta.read':        { en: 'read time',                         ru: 'время чтения' },
     'dc.meta.may2026':     { en: 'may 2026',                          ru: 'май 2026' },
+    'dc.meta.dec2026':     { en: 'december 2026', ru: 'декабрь 2026' },
     'dc.toc.head':         { en: 'contents',                        ru: 'содержание' },
     'dc.closing.feed':     { en: 'back to feed',                      ru: 'к ленте' },
     'dc.closing.contact':  { en: 'contact us',                        ru: 'связаться с нами' },
@@ -1567,44 +1595,8 @@
       ru: '<p><strong>StillHere, не служба экстренной помощи.</strong> если ты или кто-то рядом в непосредственной опасности, пожалуйста, позвони обученному консультанту кризисной поддержки, <a href="crisis-resources">наша страница линий помощи</a> содержит бесплатные номера 24/7 по странам.</p>'
     },
     'dc.gl.s6.body':       {
-      en: '<h3>what\'s specifically prohibited</h3>' +
-          '<ul>' +
-            '<li>any content <strong>encouraging</strong> self-harm or suicide.</li>' +
-            '<li>step-by-step descriptions of methods.</li>' +
-            '<li>"pact" posts looking for partners.</li>' +
-            '<li>romanticizing self-harm.</li>' +
-          '</ul>' +
-          '<h3>what\'s okay (and even welcome)</h3>' +
-          '<ul>' +
-            '<li>sharing that you\'re struggling, without details about method or means.</li>' +
-            '<li>asking for support, witnessing, presence.</li>' +
-            '<li>talking about recovery, setbacks, what\'s helped or hurt.</li>' +
-          '</ul>' +
-          '<h3>if you see someone in crisis</h3>' +
-          '<ul>' +
-            '<li><strong>respond gently</strong>, even just "i\'m here, i hear you" matters.</li>' +
-            '<li><strong>share crisis resources</strong>, point them to <a href="crisis-resources">free 24/7 lines</a>.</li>' +
-            '<li><strong>report the post</strong> using the report button, we\'ll look at it within hours, not days.</li>' +
-          '</ul>',
-      ru: '<h3>что конкретно запрещено</h3>' +
-          '<ul>' +
-            '<li>любой контент, <strong>побуждающий</strong> к самоповреждению или суициду.</li>' +
-            '<li>пошаговые описания способов.</li>' +
-            '<li>посты-«пакты» в поисках напарника.</li>' +
-            '<li>романтизация самоповреждения.</li>' +
-          '</ul>' +
-          '<h3>что подходит (и даже приветствуется)</h3>' +
-          '<ul>' +
-            '<li>рассказать, что тебе тяжело, без подробностей о способах и средствах.</li>' +
-            '<li>попросить о поддержке, о том что бы быть понятым, или просто побыть рядом.</li>' +
-            '<li>говорить о восстановлении, срывах, что помогало или ранило.</li>' +
-          '</ul>' +
-          '<h3>если видишь, что кто-то срочно нуждается в помощи</h3>' +
-          '<ul>' +
-            '<li><strong>ответь мягко</strong>, даже «я здесь, я слышу тебя», это уже важно.</li>' +
-            '<li><strong>поделись линиями помощи</strong>, направь к <a href="crisis-resources">бесплатным линиям 24/7</a>.</li>' +
-            '<li><strong>пожалуйся на пост</strong> через кнопку report, мы посмотрим в течение часов, не дней.</li>' +
-          '</ul>'
+      en: '<h3>what\'s specifically prohibited</h3><ul><li>any content <strong>encouraging</strong> self-harm or suicide.</li><li>step-by-step descriptions of methods.</li><li>"pact" posts looking for partners.</li><li>romanticizing self-harm.</li></ul><h3>what\'s okay (and even welcome)</h3><ul><li>sharing that you\'re struggling, without details about method or means.</li><li>asking for support, witnessing, presence.</li><li>talking about recovery, setbacks, what\'s helped or hurt.</li></ul><h3>if you see someone in crisis</h3><ul><li><strong>respond gently</strong>, even just "i\'m here, i hear you" matters.</li><li><strong>share crisis resources</strong>, point them to <a href="crisis-resources">free 24/7 lines</a>.</li><li><strong>report it</strong> and pick <strong>"someone may be at risk"</strong>. the post stays up, and its author (if they have an account) gets a private note with crisis lines. we\'re one person, not a 24/7 team: if someone is in danger right now, crisis lines are faster than us.</li></ul>',
+      ru: '<h3>что конкретно запрещено</h3><ul><li>любой контент, <strong>побуждающий</strong> к самоповреждению или суициду.</li><li>пошаговые описания способов.</li><li>посты-«пакты» в поисках напарника.</li><li>романтизация самоповреждения.</li></ul><h3>что подходит (и даже приветствуется)</h3><ul><li>рассказать, что тебе тяжело, без подробностей о способах и средствах.</li><li>попросить о поддержке, о том что бы быть понятым, или просто побыть рядом.</li><li>говорить о восстановлении, срывах, что помогало или ранило.</li></ul><h3>если видишь, что кто-то срочно нуждается в помощи</h3><ul><li><strong>ответь мягко</strong>, даже «я здесь, я слышу тебя», это уже важно.</li><li><strong>поделись линиями помощи</strong>, направь к <a href="crisis-resources">бесплатным линиям 24/7</a>.</li><li><strong>пожалуйся</strong> и выбери «<strong>человеку может грозить опасность</strong>». пост останется, а автор (если у него есть аккаунт) получит личное сообщение с линиями помощи. мы, один человек, а не дежурная команда 24/7: если кому-то опасно прямо сейчас, линии помощи быстрее нас.</li></ul>'
     },
     'dc.gl.s7.body':       {
       en: '<p>good responses don\'t have to be long, smart, or polished. some patterns that work:</p>' +
@@ -1651,28 +1643,8 @@
           '</ul>'
     },
     'dc.gl.s8.body':       {
-      en: '<h3>how to report</h3>' +
-          '<p>every post and comment has a three-dot menu with a <strong>report</strong> option. one click. we get a notification. reports are anonymous to the person being reported.</p>' +
-          '<h3>what happens next</h3>' +
-          '<ol>' +
-            '<li>we look at it, usually within 24 hours, faster for crisis flags.</li>' +
-            '<li>if it breaks a rule, it\'s removed.</li>' +
-            '<li>for serious or repeated violations, the account is suspended or banned.</li>' +
-            '<li>bans for prohibited content (section 05) are permanent.</li>' +
-          '</ol>' +
-          '<h3>appeals</h3>' +
-          '<p>if you think we got it wrong, write to <a href="mailto:hello@stillhere.global">hello@stillhere.global</a> with what happened. we read every email, this is a one-person project, not a queue, so a real human will respond.</p>',
-      ru: '<h3>как пожаловаться</h3>' +
-          '<p>у каждого поста и комментария есть меню три-точки с пунктом <strong>«пожаловаться»</strong>. один клик. мы получаем уведомление. жалобы анонимны для того, на кого жалуются.</p>' +
-          '<h3>что будет дальше</h3>' +
-          '<ol>' +
-            '<li>мы смотрим, обычно в течение 24 часов, быстрее для кризисных меток.</li>' +
-            '<li>если нарушает правило, удаляется.</li>' +
-            '<li>при серьёзных или повторяющихся нарушениях аккаунт приостанавливается или банится.</li>' +
-            '<li>баны за запрещённый контент (раздел 05), постоянные.</li>' +
-          '</ol>' +
-          '<h3>апелляции</h3>' +
-          '<p>если думаешь, что мы ошиблись, напиши на <a href="mailto:hello@stillhere.global">hello@stillhere.global</a> с тем, что произошло. мы читаем каждое письмо, это проект одного человека, не очередь, поэтому ответит живой человек.</p>'
+      en: '<h3>how to report</h3><p>every post and comment has a three-dot menu with a <strong>report</strong> option. pick what\'s wrong: <strong>"someone may be at risk"</strong> or <strong>"it breaks the rules"</strong>. reports are anonymous to the person being reported.</p><h3>what happens next</h3><ol><li>we look at it as soon as we can. it\'s a one-person project, so there\'s no guaranteed response time.</li><li>if it breaks a rule, it\'s removed.</li><li>for serious or repeated violations, the account is suspended or banned.</li><li>bans for prohibited content (section 05) are permanent.</li></ol><h3>appeals</h3><p>if you think we got it wrong, write to <a href="mailto:hello@stillhere.global">hello@stillhere.global</a> with what happened. we read every email, this is a one-person project, not a queue, so a real human will respond.</p>',
+      ru: '<h3>как пожаловаться</h3><p>у каждого поста и комментария есть меню три-точки с пунктом <strong>«пожаловаться»</strong>. выбери, что не так: <strong>«человеку может грозить опасность»</strong> или <strong>«нарушает правила»</strong>. жалобы анонимны для того, на кого жалуются.</p><h3>что будет дальше</h3><ol><li>мы смотрим, как только можем. это проект одного человека, поэтому гарантированного срока нет.</li><li>если нарушает правило, удаляется.</li><li>при серьёзных или повторяющихся нарушениях аккаунт приостанавливается или банится.</li><li>баны за запрещённый контент (раздел 05), постоянные.</li></ol><h3>апелляции</h3><p>если думаешь, что мы ошиблись, напиши на <a href="mailto:hello@stillhere.global">hello@stillhere.global</a> с тем, что произошло. мы читаем каждое письмо, это проект одного человека, не очередь, поэтому ответит живой человек.</p>'
     },
 
     'dc.gl.closing.title': { en: 'these aren\'t <em>rules</em>, they\'re a request.',
@@ -1840,38 +1812,14 @@
 
     /* Section 06, third parties */
     'dc.pp.s6.body':       {
-      en: '<p>StillHere can\'t run on nothing. it relies on three vendors:</p>' +
-          '<ul>' +
-            '<li><strong>Supabase</strong>, our database &amp; authentication backend (where your handle, password hash, posts, comments live). they process this data on our behalf.</li>' +
-            '<li><strong>An AI gateway</strong>, proxies ai chat requests with zero data retention. they see only your message text, not who you are.</li>' +
-            '<li><strong>Vercel</strong>, hosts the website itself and provides <em>Speed Insights</em> + <em>Web Analytics</em> (anonymous page-view counts and Core Web Vitals). their servers log standard request data for a few days; both analytics tools are described in section 02.</li>' +
-          '</ul>' +
-          '<p>that\'s the full list. <em>nothing else</em>. no behavioural analytics vendor, no error-tracking saas, no email service, no advertising network.</p>',
-      ru: '<p>StillHere не может работать на пустом месте. он опирается на три сервиса:</p>' +
-          '<ul>' +
-            '<li><strong>Supabase</strong>, наш бэкенд для БД и авторизации (там живут твой ник, хэш пароля, посты, комментарии). они обрабатывают эти данные от нашего имени.</li>' +
-            '<li><strong>AI-шлюз</strong>, проксирует AI-чат с zero data retention. видит только текст твоего сообщения, не знает кто ты.</li>' +
-            '<li><strong>Vercel</strong>, хостит сам сайт и даёт <em>Speed Insights</em> + <em>Web Analytics</em> (анонимные счётчики просмотров и Core Web Vitals). их серверы логируют стандартные запросы несколько дней; оба инструмента описаны в разделе 02.</li>' +
-          '</ul>' +
-          '<p>это полный список. <em>больше ничего</em>. ни поведенческой аналитики, ни SaaS для трекинга ошибок, ни email-сервиса, ни рекламной сети.</p>'
+      en: '<p>StillHere can\'t run on nothing. it relies on three vendors:</p><ul><li><strong>Supabase</strong>, our database &amp; authentication backend (where your handle, password hash, posts, comments live). they process this data on our behalf.</li><li><strong>An AI gateway</strong>, proxies ai chat requests and the automated checks on posts and comments (moderation and signs of crisis), with zero data retention. they see only the text being checked, not who you are.</li><li><strong>Vercel</strong>, hosts the website itself and provides <em>Speed Insights</em> + <em>Web Analytics</em> (anonymous page-view counts and Core Web Vitals). their servers log standard request data for a few days; both analytics tools are described in section 02.</li></ul><p>that\'s the full list. <em>nothing else</em>. no behavioural analytics vendor, no error-tracking saas, no email service, no advertising network.</p>',
+      ru: '<p>StillHere не может работать на пустом месте. он опирается на три сервиса:</p><ul><li><strong>Supabase</strong>, наш бэкенд для БД и авторизации (там живут твой ник, хэш пароля, посты, комментарии). они обрабатывают эти данные от нашего имени.</li><li><strong>AI-шлюз</strong>, проксирует AI-чат и автоматические проверки постов и комментариев (модерация и признаки кризиса) с zero data retention. видит только проверяемый текст, не знает кто ты.</li><li><strong>Vercel</strong>, хостит сам сайт и даёт <em>Speed Insights</em> + <em>Web Analytics</em> (анонимные счётчики просмотров и Core Web Vitals). их серверы логируют стандартные запросы несколько дней; оба инструмента описаны в разделе 02.</li></ul><p>это полный список. <em>больше ничего</em>. ни поведенческой аналитики, ни SaaS для трекинга ошибок, ни email-сервиса, ни рекламной сети.</p>'
     },
 
     /* Section 07, data retention */
     'dc.pp.s7.body':       {
-      en: '<p>simple rules:</p>' +
-          '<ul>' +
-            '<li>your account and content stay <strong>until you delete them</strong>. there\'s no automatic expiry.</li>' +
-            '<li>deleted posts and comments are removed from the database within a few minutes (no soft-delete, no shadow copy).</li>' +
-            '<li>when you delete your account, your profile row is anonymized; your posts become "anonymous". if you also click "delete all my posts" first, they\'re gone entirely.</li>' +
-            '<li>web-server access logs are kept by our host for a few days for security, then purged.</li>' +
-          '</ul>',
-      ru: '<p>простые правила:</p>' +
-          '<ul>' +
-            '<li>твой аккаунт и контент живут <strong>пока ты их не удалишь</strong>. автоматического срока нет.</li>' +
-            '<li>удалённые посты и комментарии уходят из БД за несколько минут (без soft-delete, без shadow-копий).</li>' +
-            '<li>когда ты удаляешь аккаунт, твоя строка профиля анонимизируется; посты становятся «анонимными». если перед этим нажмёшь «удалить все мои посты», их не будет вообще.</li>' +
-            '<li>access-логи веб-сервера наш хостинг хранит несколько дней для безопасности, потом удаляет.</li>' +
-          '</ul>'
+      en: '<p>simple rules:</p><ul><li>your account and content stay <strong>until you delete them</strong>. there\'s no automatic expiry.</li><li>deleted posts and comments are removed from the database within a few minutes (no soft-delete, no shadow copy).</li><li>when you delete your account, your profile row is anonymized; your posts become "anonymous". if you also click "delete all my posts" first, they\'re gone entirely.</li><li>web-server access logs are kept by our host for a few days for security, then purged.</li><li><strong>private support</strong>: messages in a room are deleted 3 days after the room ends. to stop abuse, the IP addresses of both people are stored with the room for as long as it is kept. a reported room is kept 30 days so a moderator can read it. guest sign-ins for private support are removed after 30 days.</li></ul>',
+      ru: '<p>простые правила:</p><ul><li>твой аккаунт и контент живут <strong>пока ты их не удалишь</strong>. автоматического срока нет.</li><li>удалённые посты и комментарии уходят из БД за несколько минут (без soft-delete, без shadow-копий).</li><li>когда ты удаляешь аккаунт, твоя строка профиля анонимизируется; посты становятся «анонимными». если перед этим нажмёшь «удалить все мои посты», их не будет вообще.</li><li>access-логи веб-сервера наш хостинг хранит несколько дней для безопасности, потом удаляет.</li><li><strong>личная поддержка</strong>: сообщения комнаты удаляются через 3 дня после её завершения. чтобы останавливать злоупотребления, вместе с комнатой хранятся IP-адреса обоих участников, пока хранится сама комната. комнату, на которую пожаловались, храним 30 дней, чтобы модератор мог её прочитать. гостевые входы для личной поддержки удаляются через 30 дней.</li></ul>'
     },
 
     /* Section 08, your rights */
@@ -2100,35 +2048,17 @@
 
     'dc.tos.s8.alert.head':{ en: 'please read this carefully',         ru: 'пожалуйста, прочитай внимательно' },
     'dc.tos.s8.alert':     {
-      en: '<p><strong>StillHere is not a therapist, doctor, counselor, or emergency service.</strong> the ai companion is a language model, it\'s empathetic, but it is not qualified to diagnose, treat, or save your life.</p>' +
-          '<p>if you are in crisis, please call a real human. see our <a href="crisis-resources">crisis resources</a> page for free 24/7 numbers in your country.</p>',
-      ru: '<p><strong>StillHere, не терапевт, не врач, не консультант и не служба экстренной помощи.</strong> AI-спутник, это языковая модель. он эмпатичен, но не квалифицирован ставить диагнозы, лечить или спасти твою жизнь.</p>' +
-          '<p>если тебе сейчас очень тяжело, пожалуйста, позвони живому человеку. на странице <a href="crisis-resources">где найти помощь</a> есть бесплатные номера 24/7 по странам.</p>'
+      en: '<p><strong>StillHere is not a therapist, doctor, counselor, or emergency service.</strong> the ai companion is a language model, it\'s empathetic, but it is not qualified to diagnose, treat, or save your life.</p><p>if you are in crisis, please call a real human. see our <a href="crisis-resources">crisis resources</a> page for free 24/7 numbers in your country.</p><p><strong>nobody reads posts in real time.</strong> we don\'t know who you are or where you are, and we can\'t contact you, send help, or call emergency services for you. a post here is not a way to get emergency help: if you might act on thoughts of ending your life, call your local emergency number or a crisis line right now.</p>',
+      ru: '<p><strong>StillHere, не терапевт, не врач, не консультант и не служба экстренной помощи.</strong> AI-спутник, это языковая модель. он эмпатичен, но не квалифицирован ставить диагнозы, лечить или спасти твою жизнь.</p><p>если тебе сейчас очень тяжело, пожалуйста, позвони живому человеку. на странице <a href="crisis-resources">где найти помощь</a> есть бесплатные номера 24/7 по странам.</p><p><strong>посты никто не читает в реальном времени.</strong> мы не знаем, кто ты и где ты, и не можем связаться с тобой, прислать помощь или вызвать экстренные службы. пост здесь, не способ получить срочную помощь: если ты можешь что-то с собой сделать, прямо сейчас позвони в местную экстренную службу или на линию помощи.</p>'
     },
     'dc.tos.s8.body':      {
-      en: '<p>by using the site you understand that other users are <strong>peers, not professionals</strong>. their stories and replies are their personal experiences, not medical advice.</p>',
-      ru: '<p>используя сайт, ты понимаешь, что другие пользователи, это <strong>такие же люди, не профессионалы</strong>. их истории и ответы, это их личный опыт, а не медицинский совет.</p>'
+      en: '<p>by using the site you understand that other users are <strong>peers, not professionals</strong>. their stories and replies are their personal experiences, not medical advice.</p><p>you make your own decisions. StillHere is not responsible for what anyone does based on posts, replies, private-support chats, or ai responses here.</p>',
+      ru: '<p>используя сайт, ты понимаешь, что другие пользователи, это <strong>такие же люди, не профессионалы</strong>. их истории и ответы, это их личный опыт, а не медицинский совет.</p><p>решения ты принимаешь самостоятельно. StillHere не отвечает за то, что кто-либо делает, опираясь на посты, ответы, чаты личной поддержки или ответы AI здесь.</p>'
     },
 
     'dc.tos.s9.body':      {
-      en: '<p>we moderate. that means:</p>' +
-          '<ul>' +
-            '<li>posts and comments pass a basic automated check at submit time.</li>' +
-            '<li>users can <strong>report</strong> content; we review reports, usually within 24 hours.</li>' +
-            '<li>content that breaks the guidelines gets <strong>removed</strong>.</li>' +
-            '<li>serious or repeated violations lead to <strong>account suspension or ban</strong>. some violations are zero-tolerance.</li>' +
-            '<li>to enforce a temporary block, we store your request IP and a random browser identifier on the post or comment you submit. these are only consulted when a moderator pauses someone, they are not used for tracking. full detail in the <a href="privacy-policy">privacy policy</a>.</li>' +
-            '<li>if you think we got it wrong, appeal by emailing <a href="mailto:hello@stillhere.global">hello@stillhere.global</a>.</li>' +
-          '</ul>',
-      ru: '<p>мы модерируем. это значит:</p>' +
-          '<ul>' +
-            '<li>посты и комментарии проходят базовую автоматическую проверку при отправке.</li>' +
-            '<li>пользователи могут <strong>жаловаться</strong> на контент; мы рассматриваем жалобы, обычно в течение 24 часов.</li>' +
-            '<li>контент, нарушающий правила, <strong>удаляется</strong>.</li>' +
-            '<li>серьёзные или повторяющиеся нарушения ведут к <strong>приостановке или бану аккаунта</strong>. для некоторых нарушений, zero-tolerance.</li>' +
-            '<li>чтобы временный бан реально работал, мы сохраняем IP запроса и случайный идентификатор браузера рядом с твоим постом или комментарием. их смотрят только когда модератор приостанавливает кого-то, для трекинга они не используются. подробности в <a href="privacy-policy">политике конфиденциальности</a>.</li>' +
-            '<li>если думаешь, что мы ошиблись, апелляция по адресу <a href="mailto:hello@stillhere.global">hello@stillhere.global</a>.</li>' +
-          '</ul>'
+      en: '<p>we moderate. that means:</p><ul><li>posts and comments pass a basic automated check at submit time, including one for signs of crisis that may show you crisis lines before you post.</li><li>users can <strong>report</strong> content. we review reports when we can: StillHere is run by one person, so there is <strong>no guaranteed response time</strong>.</li><li>a report marked <strong>"someone may be at risk"</strong> never hides or downranks a post. if the author has an account, they get a private note with crisis lines.</li><li>content that breaks the guidelines gets <strong>removed</strong>.</li><li>serious or repeated violations lead to <strong>account suspension or ban</strong>. some violations are zero-tolerance.</li><li>to enforce a temporary block, we store your request IP and a random browser identifier on the post or comment you submit. these are only consulted when a moderator pauses someone, they are not used for tracking. full detail in the <a href="privacy-policy">privacy policy</a>.</li><li>if you think we got it wrong, appeal by emailing <a href="mailto:hello@stillhere.global">hello@stillhere.global</a>.</li></ul>',
+      ru: '<p>мы модерируем. это значит:</p><ul><li>посты и комментарии проходят базовую автоматическую проверку при отправке, в том числе на признаки кризиса: тогда перед публикацией мы покажем линии помощи.</li><li>пользователи могут <strong>жаловаться</strong> на контент. мы смотрим жалобы, когда можем: StillHere ведёт один человек, поэтому <strong>гарантированного срока ответа нет</strong>.</li><li>жалоба «<strong>человеку может грозить опасность</strong>» никогда не скрывает и не понижает пост. если у автора есть аккаунт, он получит личное сообщение с линиями помощи.</li><li>контент, нарушающий правила, <strong>удаляется</strong>.</li><li>серьёзные или повторяющиеся нарушения ведут к <strong>приостановке или бану аккаунта</strong>. для некоторых нарушений, zero-tolerance.</li><li>чтобы временный бан реально работал, мы сохраняем IP запроса и случайный идентификатор браузера рядом с твоим постом или комментарием. их смотрят только когда модератор приостанавливает кого-то, для трекинга они не используются. подробности в <a href="privacy-policy">политике конфиденциальности</a>.</li><li>если думаешь, что мы ошиблись, апелляция по адресу <a href="mailto:hello@stillhere.global">hello@stillhere.global</a>.</li></ul>'
     },
 
     'dc.tos.s10.body':     {
@@ -2145,12 +2075,8 @@
     },
 
     'dc.tos.s11.body':     {
-      en: '<p>StillHere is provided <strong>"as is"</strong>, without warranty of any kind. we do our best, but we cannot guarantee the site will be available, error-free, or that any content here is accurate, complete, or healing.</p>' +
-          '<p>to the maximum extent permitted by law, StillHere and its operator(s) are not liable for indirect, incidental, or consequential damages arising from your use of the site. this includes content posted by other users.</p>' +
-          '<p>nothing in these terms limits liability that cannot be limited by law (e.g. gross negligence, willful misconduct).</p>',
-      ru: '<p>StillHere предоставляется <strong>«как есть»</strong>, без каких-либо гарантий. мы стараемся, но не можем гарантировать, что сайт всегда будет доступен, без ошибок, или что любой контент здесь точен, полон или целителен.</p>' +
-          '<p>в максимально допустимой законом степени StillHere и его оператор(ы) не несут ответственности за косвенный, побочный или последующий ущерб, связанный с использованием сайта. это включает контент, опубликованный другими пользователями.</p>' +
-          '<p>ничто в этих условиях не ограничивает ответственность, которая не может быть ограничена по закону (например, грубая небрежность, умышленные действия).</p>'
+      en: '<p>StillHere is provided <strong>"as is"</strong>, without warranty of any kind. we do our best, but we cannot guarantee the site will be available, error-free, or that any content here is accurate, complete, or healing.</p><p>to the maximum extent permitted by law, StillHere and its operator(s) are not liable for indirect, incidental, or consequential damages arising from your use of the site. this includes content posted by other users.</p><p>StillHere cannot promise that a post, a report, or an automated check will reach anyone in time. please never rely on this site in an emergency.</p><p>nothing in these terms limits liability that cannot be limited by law (e.g. gross negligence, willful misconduct).</p>',
+      ru: '<p>StillHere предоставляется <strong>«как есть»</strong>, без каких-либо гарантий. мы стараемся, но не можем гарантировать, что сайт всегда будет доступен, без ошибок, или что любой контент здесь точен, полон или целителен.</p><p>в максимально допустимой законом степени StillHere и его оператор(ы) не несут ответственности за косвенный, побочный или последующий ущерб, связанный с использованием сайта. это включает контент, опубликованный другими пользователями.</p><p>StillHere не может обещать, что пост, жалоба или автоматическая проверка вовремя до кого-то дойдут. пожалуйста, никогда не полагайся на этот сайт в экстренной ситуации.</p><p>ничто в этих условиях не ограничивает ответственность, которая не может быть ограничена по закону (например, грубая небрежность, умышленные действия).</p>'
     },
 
     'dc.tos.s12.body':     {

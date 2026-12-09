@@ -581,33 +581,10 @@
 
     /* `postId` is defined at the top of the IIFE from URL params */
     if (!postId) { showToast('Cannot report - post id missing.'); return; }
-    if (!window.SH_MOD || !window.SH_MOD.report) { showToast('Cannot report - moderation API not loaded.'); return; }
+    if (!window.SH_MOD || !window.SH_MOD.reportFlow) { showToast('Cannot report - moderation API not loaded.'); return; }
 
-    showToast('Sending report…');
-    try {
-      var res = await window.SH_MOD.report('post', postId, null);
-
-      if (!res || res.ok === false) {
-        var err = (res && res.error) || 'unknown';
-        if (err === 'already_reported') {
-          showToast('You already reported this.');
-        } else {
-          showToast('Could not send report - ' + err);
-          console.error('[report-post] full error response:', res);
-        }
-        return;
-      }
-
-      var msg = 'Thanks - report counted (weight ' + (res.weight_added || 1) + ').';
-      if (res.new_state === 'ai_reviewing') msg = 'Thanks - flagged for AI review.';
-      if (res.new_state === 'hidden')       msg = 'Thanks - hidden pending review.';
-      if (res.new_state === 'shadow')       msg = 'Thanks - downranked while we look.';
-      if (res.new_state === 'pending_manual') msg = 'Thanks - sent to manual review.';
-      showToast(msg);
-    } catch (ex) {
-      console.error('[report-post] exception:', ex);
-      showToast('Report failed: ' + (ex && ex.message ? ex.message : 'unknown error'));
-    }
+    /* Asks why first ("someone may be at risk" vs "breaks the rules"). */
+    await window.SH_MOD.reportFlow('post', postId, showToast);
   });
 
   /* ═══════════════════════════════════════════
@@ -1432,33 +1409,9 @@
 
     var cid = btn.getAttribute('data-comment-report');
     if (!cid) { showToast('Cannot report - comment id missing.'); return; }
-    if (!window.SH_MOD || !window.SH_MOD.report) { showToast('Cannot report - moderation API not loaded.'); return; }
+    if (!window.SH_MOD || !window.SH_MOD.reportFlow) { showToast('Cannot report - moderation API not loaded.'); return; }
 
-    showToast('Sending report…');
-    try {
-      var res = await window.SH_MOD.report('comment', cid, null);
-
-      if (!res || res.ok === false) {
-        var err = (res && res.error) || 'unknown';
-        if (err === 'already_reported') {
-          showToast('You already reported this.');
-        } else {
-          showToast('Could not send report - ' + err);
-          console.error('[report-comment] full error response:', res);
-        }
-        return;
-      }
-
-      var msg = 'Thanks - report counted (weight ' + (res.weight_added || 1) + ').';
-      if (res.new_state === 'ai_reviewing') msg = 'Thanks - flagged for AI review.';
-      if (res.new_state === 'hidden')       msg = 'Thanks - hidden pending review.';
-      if (res.new_state === 'shadow')       msg = 'Thanks - downranked while we look.';
-      if (res.new_state === 'pending_manual') msg = 'Thanks - sent to manual review.';
-      showToast(msg);
-    } catch (ex) {
-      console.error('[report-comment] exception:', ex);
-      showToast('Report failed: ' + (ex && ex.message ? ex.message : 'unknown error'));
-    }
+    await window.SH_MOD.reportFlow('comment', cid, showToast);
   });
 
   /* ── load comments ── */

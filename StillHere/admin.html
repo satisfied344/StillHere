@@ -87,12 +87,13 @@
   <link rel="stylesheet" href="CSS/dark-theme.css">
   <link rel="stylesheet" href="CSS/mobile.css?v=20260618n">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
   <script src="JS/supabase-config.js?v=2" defer></script>
   <script src="JS/site-pings.js?v=2" defer></script>
-  <script src="JS/i18n.js?v=21" defer></script>
+  <script src="JS/i18n.js?v=24" defer></script>
   <script src="JS/session.js?v=2" defer></script>
   <script src="JS/peer-watch.js?v=1" defer></script>
-  <script src="JS/notifications.js?v=16" defer></script>
+  <script src="JS/notifications.js?v=17" defer></script>
   <script src="JS/theme.js?v=4" defer></script>
 
   <style>
@@ -343,6 +344,35 @@
     }
     .adm-forbidden { color: var(--accent-2); font-weight: 600; }
 
+    /* ── "may be at risk" + reported private rooms ── */
+    .adm-sub { margin: 0 0 34px; }
+    .adm-sub[hidden] { display: none; }
+    .adm-sub-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+    .adm-sub-title {
+      font-family: "Caveat", cursive; font-size: 34px; font-weight: 700;
+      color: var(--ink); line-height: 1; margin: 0;
+    }
+    .adm-sub-title em { color: var(--accent-2); font-style: italic; }
+    .adm-sub-count {
+      display: inline-block; padding: 1px 9px; border-radius: 999px;
+      background: rgba(214, 83, 60, 0.14); color: var(--accent-2);
+      font-size: 12px; font-weight: 700;
+    }
+    .adm-sub-lede { font-size: 13px; color: var(--ink-mid); line-height: 1.55; margin: 0 0 14px; max-width: 680px; }
+    .adm-sub .adm-empty { padding: 18px 0; text-align: left; }
+    .adm-badge--risk { background: rgba(214, 83, 60, 0.16); color: #b8462f; }
+    .adm-card--risk { border-color: rgba(214, 83, 60, 0.35); }
+    .adm-btn--seen   { background: rgba(26, 20, 16, 0.05); color: var(--ink); border-color: var(--line); }
+    .adm-btn--seen:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .adm-peer-msgs { list-style: none; margin: 8px 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .adm-peer-msgs li {
+      font-size: 13px; line-height: 1.5; padding: 8px 12px; border-radius: 10px;
+      background: var(--paper); border: 1px dashed var(--line-soft); color: var(--ink-mid);
+      white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .adm-peer-msgs li b { color: var(--ink); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
+    html[data-theme="dark"] .adm-btn--seen { background: rgba(255,255,255,.05); color: var(--ink); border-color: var(--border-glass); }
+
     @media (max-width: 760px) {
       .adm-hero { flex-direction: column; align-items: stretch; }
       .adm-title { font-size: 48px; }
@@ -427,6 +457,24 @@
       </div>
     </section>
 
+    <section class="adm-sub" id="riskSec" hidden>
+      <div class="adm-sub-head">
+        <h2 class="adm-sub-title">someone may be <em>at risk</em></h2>
+        <span class="adm-sub-count" id="riskCount">0</span>
+      </div>
+      <p class="adm-sub-lede">readers flagged these as "this person may be in danger". these flags never hide or downrank anything. if the author has an account, they already got one quiet note with crisis lines. read it, reply kindly if you want to, then mark it seen.</p>
+      <div class="adm-list" id="riskList"></div>
+    </section>
+
+    <section class="adm-sub" id="peerSec" hidden>
+      <div class="adm-sub-head">
+        <h2 class="adm-sub-title">reported <em>private rooms</em></h2>
+        <span class="adm-sub-count" id="peerCount">0</span>
+      </div>
+      <p class="adm-sub-lede">rooms from private support that one side reported. reported rooms are kept 30 days, everything else is gone after 3. messages load only when you open a room.</p>
+      <div class="adm-list" id="peerList"></div>
+    </section>
+
     <div class="adm-tabs" id="tabs">
       <span class="adm-tab is-active" data-filter="all">Pending decision <span class="count" id="cnt-all">0</span></span>
       <span class="adm-tab" data-filter="pending_manual">Pending review <span class="count" id="cnt-pending_manual">0</span></span>
@@ -467,6 +515,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
       function escHtml(s) {
         return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+      /* Post HTML comes from users: never inject it unsanitized into
+         an admin session. Without DOMPurify, fall back to plain text. */
+      function safeHtml(html) {
+        if (!html) return '';
+        if (window.DOMPurify) return window.DOMPurify.sanitize(String(html));
+        return escHtml(String(html).replace(/<[^>]*>/g, ' '));
       }
       function timeAgo(iso) {
         var d = Math.floor((Date.now() - new Date(iso)) / 1000);
@@ -547,7 +602,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 '</span>' +
               '</div>' +
               titleHtml +
-              '<div class="adm-card-content">' + (r.content || '') + '</div>' +
+              '<div class="adm-card-content">' + safeHtml(r.content) + '</div>' +
               noteHtml +
               '<div class="adm-actions">' +
                 '<button class="adm-btn adm-btn--keep"   data-action="keep">keep</button>' +
@@ -605,6 +660,9 @@ document.addEventListener('DOMContentLoaded', function () {
           queueEl.innerHTML = '<p class="adm-forbidden">forbidden, your account is not an admin. ask a super_admin to grant access.</p>';
           return;
         }
+
+        loadRisk();
+        loadPeer();
 
         // 2. Fetch queue
         var { data, error } = await db.rpc('admin_queue_list');
@@ -756,6 +814,113 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.adm-block-menu.is-open').forEach(function (m) {
           m.classList.remove('is-open');
         });
+      });
+
+      /* ── "may be at risk" ─────────────────────────────────── */
+      var riskSec = document.getElementById('riskSec');
+      var riskList = document.getElementById('riskList');
+      async function loadRisk() {
+        var res = await db.rpc('admin_at_risk_list');
+        if (res.error) {
+          // 019 not applied yet: keep the section hidden.
+          console.warn('[admin] admin_at_risk_list:', res.error.message);
+          riskSec.hidden = true;
+          return;
+        }
+        var rows = res.data || [];
+        riskSec.hidden = false;
+        document.getElementById('riskCount').textContent = rows.length;
+        if (!rows.length) {
+          riskList.innerHTML = '<p class="adm-empty">nobody flagged right now.</p>';
+          return;
+        }
+        riskList.innerHTML = rows.map(function (r) {
+          var link = 'post?id=' + encodeURIComponent(r.post_id) + (r.target_type === 'comment' ? '#comment-' + encodeURIComponent(r.target_id) : '');
+          return (
+            '<article class="adm-card adm-card--risk" data-target-type="' + escHtml(r.target_type) + '" data-target-id="' + escHtml(r.target_id) + '">' +
+              '<div class="adm-card-head">' +
+                '<span class="adm-badge adm-badge--risk">may be at risk</span>' +
+                '<span class="adm-badge adm-badge--' + (r.target_type === 'post' ? 'post' : 'comment') + '">' + escHtml(r.target_type) + '</span>' +
+                '<span class="adm-meta">' + r.flags + ' flag' + (r.flags === 1 ? '' : 's') +
+                  ' · last ' + escHtml(timeAgo(r.last_flagged_at)) +
+                  ' · ' + (r.author_id ? 'author has an account' : 'anonymous author, no note sent') + '</span>' +
+              '</div>' +
+              (r.title ? '<h3 class="adm-card-title">' + escHtml(r.title) + '</h3>' : '') +
+              '<div class="adm-card-content">' + safeHtml(r.content) + '</div>' +
+              '<div class="adm-actions">' +
+                '<a class="adm-btn adm-btn--review" href="' + link + '" target="_blank" rel="noopener noreferrer">open</a>' +
+                '<button class="adm-btn adm-btn--seen" data-risk="seen">mark seen</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+      riskList.addEventListener('click', async function (e) {
+        var b = e.target.closest('[data-risk="seen"]');
+        if (!b) return;
+        var card = b.closest('.adm-card');
+        b.disabled = true;
+        var res = await db.rpc('admin_at_risk_resolve', {
+          p_target_type: card.dataset.targetType,
+          p_target_id:   card.dataset.targetId
+        });
+        if (res.error) { alert('error: ' + res.error.message); b.disabled = false; return; }
+        loadRisk();
+      });
+
+      /* ── reported private rooms ───────────────────────────── */
+      var peerSec = document.getElementById('peerSec');
+      var peerList = document.getElementById('peerList');
+      async function loadPeer() {
+        var res = await db.rpc('admin_peer_reports');
+        if (res.error) {
+          console.warn('[admin] admin_peer_reports:', res.error.message);
+          peerSec.hidden = true;
+          return;
+        }
+        var rows = res.data || [];
+        peerSec.hidden = false;
+        document.getElementById('peerCount').textContent = rows.length;
+        if (!rows.length) {
+          peerList.innerHTML = '<p class="adm-empty">no reported rooms.</p>';
+          return;
+        }
+        peerList.innerHTML = rows.map(function (r) {
+          return (
+            '<article class="adm-card" data-chat="' + escHtml(r.chat_id) + '">' +
+              '<div class="adm-card-head">' +
+                '<span class="adm-badge adm-badge--risk">reported room</span>' +
+                (r.topic ? '<span class="adm-badge adm-badge--state">' + escHtml(String(r.topic).replace(/_/g, ' ')) + '</span>' : '') +
+                '<span class="adm-meta">by the ' + escHtml(r.reporter_role) + ' · ' + escHtml(timeAgo(r.reported_at)) +
+                  (r.report_reason ? ' · ' + escHtml(r.report_reason) : '') + '</span>' +
+              '</div>' +
+              '<p class="adm-note">seeker ip ' + escHtml(r.seeker_ip || '-') + ' · supporter ip ' + escHtml(r.supporter_ip || '-') + '</p>' +
+              '<ul class="adm-peer-msgs" hidden></ul>' +
+              '<div class="adm-actions">' +
+                '<button class="adm-btn adm-btn--seen" data-peer="msgs">show messages</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+      peerList.addEventListener('click', async function (e) {
+        var b = e.target.closest('[data-peer="msgs"]');
+        if (!b) return;
+        var card = b.closest('.adm-card');
+        var ul = card.querySelector('.adm-peer-msgs');
+        if (!ul.hidden) { ul.hidden = true; b.textContent = 'show messages'; return; }
+        b.disabled = true;
+        var res = await db.rpc('admin_peer_messages', { p_chat: card.dataset.chat });
+        b.disabled = false;
+        if (res.error) { alert('error: ' + res.error.message); return; }
+        var msgs = res.data || [];
+        ul.innerHTML = msgs.length
+          ? msgs.map(function (m) {
+              return '<li><b>' + escHtml(m.sender_role) + '</b>' + escHtml(m.content) + '</li>';
+            }).join('')
+          : '<li>no messages.</li>';
+        ul.hidden = false;
+        b.textContent = 'hide messages';
       });
 
       load();

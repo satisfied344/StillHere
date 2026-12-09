@@ -101,7 +101,7 @@ serve(async (req: Request) => {
   /* Accept either OPENROUTER_API_KEY or OPENROUTER_KEY for flexibility. */
   const OPENROUTER    = Deno.env.get("OPENROUTER_API_KEY")
                      ?? Deno.env.get("OPENROUTER_KEY");
-  const MODEL         = Deno.env.get("STRICT_REVIEW_MODEL") ?? "openai/gpt-4o-mini";
+  const MODEL         = Deno.env.get("STRICT_REVIEW_MODEL") ?? "anthropic/claude-haiku-5.5";
 
   if (!OPENROUTER) {
     return json({ ok: false, error: "OPENROUTER_API_KEY or OPENROUTER_KEY secret missing" }, 500);
@@ -237,8 +237,13 @@ serve(async (req: Request) => {
     }
     const aiBody  = await ai.json();
     const raw     = aiBody?.choices?.[0]?.message?.content ?? "{}";
+    // Claude models may ignore response_format and wrap the JSON in a
+    // ```json fence or a sentence: take the outermost {...} block.
     let parsed;
-    try { parsed = JSON.parse(raw); } catch { parsed = {}; }
+    try { parsed = JSON.parse(raw); } catch {
+      const a = raw.indexOf("{"), b = raw.lastIndexOf("}");
+      try { parsed = a >= 0 && b > a ? JSON.parse(raw.slice(a, b + 1)) : {}; } catch { parsed = {}; }
+    }
 
     verdict  = ["violation","borderline","clean"].includes(parsed.verdict) ? parsed.verdict : "clean";
     reason   = String(parsed.reason   ?? "");

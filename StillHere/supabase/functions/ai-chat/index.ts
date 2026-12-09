@@ -12,11 +12,22 @@
 //   OPENROUTER_KEY_SUPPORT   sk-or-…           (the LLM key)
 // Auto-provided by Supabase (no need to set):
 //   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+//
+// The companion's system prompt is in ./prompt.ts. The browser sends only
+// the conversation plus { noAdvice: boolean, mood: string }.
 
 // deno-lint-ignore-file no-explicit-any
+import { buildSystemPrompt } from "./prompt.ts";
+
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 // ── Abuse caps ────────────────────────────────────────────────────────
+const DEFAULT_MODEL     = "anthropic/claude-sonnet-5.5";
+const ALLOWED_MODELS    = new Set([
+  "anthropic/claude-sonnet-5.5",
+  "anthropic/claude-sonnet-5",
+  "anthropic/claude-haiku-5.5",
+]);
 const MAX_MESSAGES      = 40;     // conversation turns sent per request
 const MAX_MSG_CHARS     = 4000;   // per-message length
 const MAX_TOTAL_CHARS   = 32000;  // whole conversation length (history the model remembers)
@@ -89,15 +100,19 @@ Deno.serve(async (req: Request) => {
   try { body = await req.json(); }
   catch { return json({ error: "invalid json" }, 400); }
 
-  const model    = typeof body.model === "string" ? body.model : "openai/gpt-5.4-mini";
-  const system   = typeof body.system === "string" ? body.system : "";
+  // The browser may only pick from this list: otherwise anyone could point
+  // our OpenRouter key at the most expensive model on the market.
+  const model    = ALLOWED_MODELS.has(body.model) ? body.model : DEFAULT_MODEL;
+  // The prompt is built here, never taken from the browser (see prompt.ts).
+  // Any "system" field a client sends is ignored.
+  const system   = buildSystemPrompt(body.noAdvice, body.mood);
   const userMsgs = Array.isArray(body.messages) ? body.messages : [];
 
   if (userMsgs.length > MAX_MESSAGES) {
     return json({ error: "too_many_messages", message: "Conversation too long — start a new chat." }, 413);
   }
 
-  let total = system.length;
+  let total = 0;
   for (const m of userMsgs) {
     const c = (m && typeof m.content === "string") ? m.content : "";
     if (c.length > MAX_MSG_CHARS) {
@@ -109,13 +124,22 @@ Deno.serve(async (req: Request) => {
     return json({ error: "payload_too_large", message: "Conversation too long — start a new chat." }, 413);
   }
 
+  const turns = userMsgs
+    .filter((m: any) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"))
+    .map((m: any) => ({ role: m.role, content: m.content as any }));
+  if (!turns.length) return json({ error: "no messages" }, 400);
+
+  // Prompt caching (Anthropic via OpenRouter): mark the system prompt and the
+  // newest turn as cache breakpoints. The next message in the same chat then
+  // re-reads the ~6k-token prompt + history at a tenth of the price instead of
+  // paying for it again. Cache lives ~5 minutes.
+  const cached = (text: string) => [{ type: "text", text, cache_control: { type: "ephemeral" } }];
+  const last = turns[turns.length - 1];
+  last.content = cached(last.content);
   const messages = [
-    ...(system ? [{ role: "system", content: system }] : []),
-    ...userMsgs
-      .filter((m: any) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"))
-      .map((m: any) => ({ role: m.role, content: m.content })),
+    ...(system ? [{ role: "system", content: cached(system) }] : []),
+    ...turns,
   ];
-  if (!messages.length) return json({ error: "no messages" }, 400);
 
   // ── 3. Rate limit (atomic, server-side, per user) ──────────────────
   try {
@@ -159,8 +183,9 @@ Deno.serve(async (req: Request) => {
       "HTTP-Referer":  "https://stillhere.app",
       "X-Title":       "StillHere",
     },
-    // Friend-vibe params: warm but coherent (0.8), top_p 0.9, frequency penalty
-    // to avoid repeated stock phrases. max_tokens is a HIGH safety ceiling (cost
+    // Friend-vibe params: warm but coherent (0.8). No top_p / frequency_penalty:
+    // newer Claude models reject temperature + top_p together, and Anthropic
+    // ignores frequency_penalty. max_tokens is a HIGH safety ceiling (cost
     // guard) only, NOT a length target — the system prompt keeps replies short;
     // the ceiling just guarantees a reply is never cut off mid-sentence.
     // See JS/ai-chat-config.js for the voice/system prompt.
@@ -169,8 +194,6 @@ Deno.serve(async (req: Request) => {
       messages,
       temperature:       0.8,
       max_tokens:        1000,
-      top_p:             0.9,
-      frequency_penalty: 0.4,
     }),
   });
 

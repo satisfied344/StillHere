@@ -355,6 +355,51 @@
        (createClient() each time loses the auth context, and would
        make every call look anonymous - bug fixed.)
        ──────────────────────────────────────────────────────── */
+    /* ── REPORT FLOW (UI) ─────────────────────────────────────
+       One entry point for every "report" button (feed card, post
+       page, comment): asks WHY first, then submits.
+         • "someone may be at risk" → reason 'at_risk': never hides
+           or downranks anything; the author gets a quiet note with
+           crisis lines (server side, 019_at_risk_reports.sql).
+         • "it breaks the rules"   → the normal weighted report.
+       toast(msg) is the page's own toast function.
+       ──────────────────────────────────────────────────────── */
+    reportFlow: async function (targetType, targetId, toast) {
+      var say = typeof toast === 'function' ? toast : function () {};
+      if (!targetId) { say(mt('rep.err.generic', 'Couldn’t send the report. Please try again.')); return; }
+
+      var reason = await chooseReportReason(targetType);
+      if (!reason) return;                       // closed / cancelled
+
+      say(mt('rep.sending', 'Sending…'));
+      var res;
+      try {
+        res = await this.report(targetType, targetId, reason === 'at_risk' ? 'at_risk' : null);
+      } catch (ex) {
+        console.error('[SH_MOD.reportFlow] exception:', ex);
+        res = { ok: false, error: 'exception' };
+      }
+
+      if (!res || res.ok === false) {
+        var err = (res && res.error) || 'unknown';
+        if (err === 'already_reported') say(mt('rep.already', 'You’ve already reported this. Thank you.'));
+        else {
+          console.error('[SH_MOD.reportFlow] report failed:', res);
+          say(mt('rep.err.generic', 'Couldn’t send the report. Please try again.'));
+        }
+        return res;
+      }
+
+      if (res.at_risk) {
+        say(mt('rep.ok.atrisk', 'Thank you for caring. The post stays up, and its author gets a quiet note with crisis lines.'));
+      } else if (res.new_state === 'hidden' || res.new_state === 'shadow') {
+        say(mt('rep.ok.hidden', 'Thank you. It’s been set aside until we look at it.'));
+      } else {
+        say(mt('rep.ok', 'Thank you. We’ll take a look.'));
+      }
+      return res;
+    },
+
     report: async function (targetType, targetId, reason) {
       if (targetType !== 'post' && targetType !== 'comment') {
         return { ok: false, error: 'invalid_target' };
@@ -426,6 +471,154 @@
   }
 
   /* ── Internal helpers ────────────────────────────────────── */
+
+  function mt(k, fb) {
+    if (window.SH_I18N && typeof window.SH_I18N.t === 'function') {
+      var v = window.SH_I18N.t(k);
+      if (v && v !== k) return v;
+    }
+    return fb;
+  }
+
+  function crisisLink() {
+    var p = window.location.pathname || '';
+    if (/\/docs\/html\//.test(p)) return 'crisis-resources';
+    if (/\/nav-bar\//.test(p))    return '../docs/html/crisis-resources';
+    return 'docs/html/crisis-resources';
+  }
+
+  function ensureReportStyles() {
+    if (document.getElementById('sh-rep-styles')) return;
+    var s = document.createElement('style');
+    s.id = 'sh-rep-styles';
+    s.textContent = [
+      '.sh-rep-backdrop{position:fixed;inset:0;z-index:10010;display:flex;align-items:center;justify-content:center;',
+        'background:rgba(26,20,16,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:20px;',
+        'opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;}',
+      '.sh-rep-backdrop.is-open{opacity:1;visibility:visible;}',
+      '.sh-rep-modal{position:relative;background:var(--paper-soft,#fffaf0);color:var(--ink,#1a1410);',
+        'border:1px solid var(--line,rgba(26,20,16,.14));border-radius:14px;max-width:420px;width:100%;',
+        'padding:26px 24px 20px;font-family:"Ubuntu",sans-serif;box-shadow:0 24px 64px -20px rgba(26,20,16,.45);',
+        'transform:translateY(10px) scale(.98);opacity:0;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;}',
+      '.sh-rep-backdrop.is-open .sh-rep-modal{transform:none;opacity:1;}',
+      '.sh-rep-title{margin:0 0 4px;font-family:"Caveat",cursive;font-size:28px;font-weight:600;line-height:1.1;color:var(--ink,#1a1410);}',
+      '.sh-rep-sub{margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--ink-mid,#6e5f53);}',
+      '.sh-rep-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:0 0 9px;padding:13px 14px;',
+        'background:transparent;border:1px solid var(--line,rgba(26,20,16,.16));border-radius:12px;font:inherit;color:inherit;',
+        'cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .15s ease;}',
+      '.sh-rep-opt:hover,.sh-rep-opt:focus-visible{border-color:rgba(214,83,60,.45);background:rgba(214,83,60,.05);outline:none;}',
+      '.sh-rep-opt:active{transform:translateY(1px);}',
+      '.sh-rep-opt-icon{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;',
+        'justify-content:center;background:rgba(214,83,60,.10);color:var(--accent-2,#d6533c);}',
+      '.sh-rep-opt--rules .sh-rep-opt-icon{background:rgba(26,20,16,.06);color:var(--ink-mid,#6e5f53);}',
+      '.sh-rep-opt-t{display:block;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink,#1a1410);}',
+      '.sh-rep-opt-d{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--ink-mid,#6e5f53);}',
+      '.sh-rep-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;}',
+      '.sh-rep-help{font-size:12px;line-height:1.45;color:var(--ink-light,#8a7a6e);}',
+      '.sh-rep-help a{color:var(--accent-2,#d6533c);}',
+      '.sh-rep-cancel{flex-shrink:0;background:none;border:none;font:inherit;font-size:13px;color:var(--ink-mid,#6e5f53);',
+        'cursor:pointer;padding:8px 4px;}',
+      '.sh-rep-cancel:hover{color:var(--ink,#1a1410);}',
+      'html[data-theme="dark"] .sh-rep-modal{background:#26201a;border-color:rgba(244,234,214,.14);color:#f4ead6;}',
+      'html[data-theme="dark"] .sh-rep-title,html[data-theme="dark"] .sh-rep-opt-t{color:#f4ead6;}',
+      'html[data-theme="dark"] .sh-rep-sub,html[data-theme="dark"] .sh-rep-opt-d,html[data-theme="dark"] .sh-rep-cancel{color:#d8cab0;}',
+      'html[data-theme="dark"] .sh-rep-opt{border-color:rgba(244,234,214,.16);}',
+      'html[data-theme="dark"] .sh-rep-opt--rules .sh-rep-opt-icon{background:rgba(244,234,214,.08);color:#d8cab0;}',
+      'html[data-theme="dark"] .sh-rep-help{color:rgba(244,234,214,.55);}',
+      '@media (prefers-reduced-motion: reduce){.sh-rep-backdrop,.sh-rep-modal{transition:opacity .15s ease!important;}',
+        '.sh-rep-modal{transform:none!important;}}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  var _repOpen = null;
+  /* Resolves 'at_risk' | 'rules' | null (cancelled). */
+  function chooseReportReason(targetType) {
+    if (_repOpen) return _repOpen;
+    ensureReportStyles();
+    _repOpen = new Promise(function (resolve) {
+      var prevFocus = document.activeElement;
+      var bd = document.createElement('div');
+      bd.className = 'sh-rep-backdrop';
+      bd.setAttribute('role', 'dialog');
+      bd.setAttribute('aria-modal', 'true');
+      bd.setAttribute('aria-labelledby', 'shRepTitle');
+
+      var heart = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg>';
+      var flag  = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50Z"/></svg>';
+
+      var isComment = targetType === 'comment';
+      bd.innerHTML =
+        '<div class="sh-rep-modal" role="document">' +
+          '<h2 class="sh-rep-title" id="shRepTitle"></h2>' +
+          '<p class="sh-rep-sub"></p>' +
+          '<button type="button" class="sh-rep-opt sh-rep-opt--risk" data-rep="at_risk">' +
+            '<span class="sh-rep-opt-icon">' + heart + '</span>' +
+            '<span><span class="sh-rep-opt-t"></span><span class="sh-rep-opt-d"></span></span>' +
+          '</button>' +
+          '<button type="button" class="sh-rep-opt sh-rep-opt--rules" data-rep="rules">' +
+            '<span class="sh-rep-opt-icon">' + flag + '</span>' +
+            '<span><span class="sh-rep-opt-t"></span><span class="sh-rep-opt-d"></span></span>' +
+          '</button>' +
+          '<div class="sh-rep-foot">' +
+            '<span class="sh-rep-help"></span>' +
+            '<button type="button" class="sh-rep-cancel" data-rep="cancel"></button>' +
+          '</div>' +
+        '</div>';
+
+      bd.querySelector('.sh-rep-title').textContent =
+        isComment ? mt('rep.title.comment', 'what’s wrong with this reply?') : mt('rep.title', 'what’s wrong with this post?');
+      bd.querySelector('.sh-rep-sub').textContent = mt('rep.sub', 'reports are anonymous. the author never sees who sent one.');
+      var risk  = bd.querySelector('[data-rep="at_risk"]');
+      var rules = bd.querySelector('[data-rep="rules"]');
+      risk.querySelector('.sh-rep-opt-t').textContent  = mt('rep.risk.t', 'someone may be at risk');
+      risk.querySelector('.sh-rep-opt-d').textContent  = mt('rep.risk.d', 'they talk about ending their life or hurting themselves. the post stays up; the author gets a quiet note with crisis lines.');
+      rules.querySelector('.sh-rep-opt-t').textContent = mt('rep.rules.t', 'it breaks the rules');
+      rules.querySelector('.sh-rep-opt-d').textContent = mt('rep.rules.d', 'harassment, hate, spam, personal info, or encouraging self-harm.');
+      bd.querySelector('.sh-rep-cancel').textContent   = mt('rep.cancel', 'cancel');
+      var help = bd.querySelector('.sh-rep-help');
+      help.appendChild(document.createTextNode(mt('rep.help', 'in immediate danger? ') ));
+      var a = document.createElement('a');
+      a.href = crisisLink(); a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = mt('rep.help.link', 'crisis lines');
+      help.appendChild(a);
+
+      document.body.appendChild(bd);
+      requestAnimationFrame(function () { bd.classList.add('is-open'); });
+      setTimeout(function () { try { risk.focus({ preventScroll: true }); } catch (_) { risk.focus(); } }, 30);
+
+      var done = false;
+      function close(v) {
+        if (done) return;
+        done = true;
+        document.removeEventListener('keydown', onKey, true);
+        bd.classList.remove('is-open');
+        setTimeout(function () { if (bd.parentNode) bd.remove(); }, 260);
+        _repOpen = null;
+        try { if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true }); } catch (_) {}
+        resolve(v);
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(null); return; }
+        if (e.key === 'Tab') {            // keep focus inside the dialog
+          var f = bd.querySelectorAll('button, a[href]');
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+      document.addEventListener('keydown', onKey, true);
+      bd.addEventListener('click', function (e) {
+        if (e.target === bd) { close(null); return; }
+        var b = e.target.closest('[data-rep]');
+        if (!b) return;
+        var v = b.getAttribute('data-rep');
+        close(v === 'cancel' ? null : v);
+      });
+    });
+    return _repOpen;
+  }
+
 
   async function getJwt() {
     try {

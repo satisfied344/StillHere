@@ -492,6 +492,47 @@
      ────────────────────────────────────────────────────────────── */
   function nt(k, fb) { return (window.SH_I18N && window.SH_I18N.t(k)) || fb; }
 
+  /* 'care_check' = someone reported one of your posts as "this person
+     may be at risk" (019_at_risk_reports.sql). It is not about a reply:
+     it comes from StillHere itself and links to the crisis lines. */
+  var CARE_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">' +
+      '<path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg>';
+  var BUBBLE_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">' +
+      '<path d="M232,64V192a16,16,0,0,1-16,16H83l-32.6,28.16-.09.07A15.89,15.89,0,0,1,40,240a16.13,16.13,0,0,1-6.8-1.52A15.85,15.85,0,0,1,24,224V64A16,16,0,0,1,40,48H216A16,16,0,0,1,232,64Z"/></svg>';
+
+  function isCare(n) { return n && n.type === 'care_check'; }
+
+  function crisisUrl() {
+    var p = window.location.pathname || '';
+    if (/\/docs\/html\//.test(p)) return 'crisis-resources';
+    if (/\/nav-bar\//.test(p))    return '../docs/html/crisis-resources';
+    return 'docs/html/crisis-resources';
+  }
+
+  function hrefFor(n) {
+    return isCare(n) ? crisisUrl() : postUrl(n.target_post_id, n.target_comment_id);
+  }
+
+  /* who / what / preview for one notification row */
+  function partsFor(n, ui) {
+    if (isCare(n)) {
+      return {
+        who:     'StillHere',
+        what:    nt('nt.type.care', 'is thinking of you'),
+        preview: nt('nt.care.preview', 'someone here read your words and was worried about you. if things feel heavy, free 24/7 lines are one tap away.'),
+        icon:    CARE_SVG
+      };
+    }
+    return {
+      who:     actorLabel(ui, n),
+      what:    copyForType(n.type),
+      preview: stripHtml(n.preview),
+      icon:    BUBBLE_SVG
+    };
+  }
+
   function copyForType(type) {
     if (type === 'reply_to_comment') return nt('nt.type.reply',    'replied to your comment');
     return nt('nt.type.respond', 'responded to your story');
@@ -536,17 +577,15 @@
   function renderItem(n, ui) {
     var li = document.createElement('a');
     li.className = 'sh-notif-item' + (n.read_at ? '' : ' is-unread');
-    li.href = postUrl(n.target_post_id, n.target_comment_id);
+    li.href = hrefFor(n);
+    if (isCare(n)) li.classList.add('sh-notif-item--care');
     /* Strip HTML again on render - defensive for legacy DB rows. */
-    var cleanPreview = stripHtml(n.preview);
-    var who = actorLabel(ui, n);
+    var pr = partsFor(n, ui);
+    var cleanPreview = pr.preview;
     li.innerHTML =
-      '<span class="sh-notif-icon" aria-hidden="true">' +
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">' +
-          '<path d="M232,64V192a16,16,0,0,1-16,16H83l-32.6,28.16-.09.07A15.89,15.89,0,0,1,40,240a16.13,16.13,0,0,1-6.8-1.52A15.85,15.85,0,0,1,24,224V64A16,16,0,0,1,40,48H216A16,16,0,0,1,232,64Z"/></svg>' +
-      '</span>' +
+      '<span class="sh-notif-icon" aria-hidden="true">' + pr.icon + '</span>' +
       '<div class="sh-notif-body">' +
-        '<p class="sh-notif-text"><strong class="sh-notif-who">' + esc(who) + '</strong> ' + esc(copyForType(n.type)) + '</p>' +
+        '<p class="sh-notif-text"><strong class="sh-notif-who">' + esc(pr.who) + '</strong> ' + esc(pr.what) + '</p>' +
         (cleanPreview ? '<p class="sh-notif-preview">' + esc(cleanPreview) + '</p>' : '') +
         '<p class="sh-notif-time">' + esc(timeAgo(n.created_at)) + '</p>' +
       '</div>';
@@ -610,16 +649,13 @@
 
     var a = document.createElement('a');
     a.className = 'sh-notif-toast';
-    a.href = postUrl(n.target_post_id, n.target_comment_id);
-    var cleanPreview = stripHtml(n.preview);
-    var who = actorLabel(ui, n);
+    a.href = hrefFor(n);
+    var pr = partsFor(n, ui);
+    var cleanPreview = pr.preview;
     a.innerHTML =
-      '<span class="sh-notif-toast-icon" aria-hidden="true">' +
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">' +
-          '<path d="M232,64V192a16,16,0,0,1-16,16H83l-32.6,28.16-.09.07A15.89,15.89,0,0,1,40,240a16.13,16.13,0,0,1-6.8-1.52A15.85,15.85,0,0,1,24,224V64A16,16,0,0,1,40,48H216A16,16,0,0,1,232,64Z"/></svg>' +
-      '</span>' +
+      '<span class="sh-notif-toast-icon" aria-hidden="true">' + pr.icon + '</span>' +
       '<div class="sh-notif-toast-body">' +
-        '<p class="sh-notif-toast-text"><strong class="sh-notif-who">' + esc(who) + '</strong> ' + esc(copyForType(n.type)) + '</p>' +
+        '<p class="sh-notif-toast-text"><strong class="sh-notif-who">' + esc(pr.who) + '</strong> ' + esc(pr.what) + '</p>' +
         (cleanPreview ? '<p class="sh-notif-toast-preview">' + esc(cleanPreview) + '</p>' : '') +
       '</div>';
 

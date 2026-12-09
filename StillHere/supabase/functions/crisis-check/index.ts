@@ -10,14 +10,14 @@
 //
 // Secrets:
 //   OPENROUTER_KEY_SUPPORT   sk-or-…  (re-use the existing key)
-//   CRISIS_MODEL             (optional) e.g. "openai/gpt-4o-mini"
+//   CRISIS_MODEL             (optional) default "anthropic/claude-haiku-5.5"
 //
 // Cost guard:
 //   • Hard length cap (3000 chars) — refused otherwise.
 //   • Hybrid rate limit via the existing ai_chat_usage ledger using a
 //     dedicated subject prefix ("cr:") so it doesn't eat user's AI-chat
 //     budget. Anonymous: 30/hr, 100/day. Logged-in: 60/hr, 300/day.
-//   • Short prompt + max_tokens 60 → ~$0.0001 / call on gpt-4o-mini.
+//   • Short prompt + max_tokens 100 → ~$0.0001 / call on claude-haiku-5.5.
 
 // deno-lint-ignore-file no-explicit-any
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
@@ -61,7 +61,7 @@ Deno.serve(async (req: Request) => {
   const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const ANON_KEY    = Deno.env.get("SUPABASE_ANON_KEY");
   const orKey       = Deno.env.get("OPENROUTER_KEY_SUPPORT");
-  const model       = Deno.env.get("CRISIS_MODEL") || "openai/gpt-4o-mini";
+  const model       = Deno.env.get("CRISIS_MODEL") || "anthropic/claude-haiku-5.5";
 
   // FAIL-OPEN: any infra problem → return "none" so the user is never
   // blocked. The local regex already ran; this is a bonus pass.
@@ -141,9 +141,9 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         model,
         temperature: 0,
-        max_tokens:  60,
-        // Force JSON-mode where supported, fall back to parsing prose.
-        response_format: { type: "json_object" },
+        max_tokens:  100,
+        // No response_format: not every provider accepts it, and the
+        // reply is parsed loosely below anyway.
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user",   content: text },
